@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="32dp"
+    android:layout_height="32dp"
+    android:layout_marginHorizontal="2dp">
+
+    <!-- Selection ring — visible when selected -->
+    <View
+        android:id="@+id/vSelectionRing"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_color_selection_ring"
+        android:visibility="gone" />
+
+    <!-- Color dot — 36dp centered, leaving 4dp gap for the ring -->
+    <View
+        android:id="@+id/vColorDot"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="center" />
+
+    <ImageView
+        android:id="@+id/ivCheck"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_check_white"
+        android:visibility="gone" />
+
+</FrameLayout>

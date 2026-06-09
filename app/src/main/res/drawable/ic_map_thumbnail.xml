@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Background -->
+    <path
+        android:fillColor="#EAF1F4"
+        android:pathData="M0,0h80v80h-80z" />
+    <!-- Roads / paths (light teal) -->
+    <path
+        android:fillColor="#B6D4DB"
+        android:pathData="M0,18 L80,18 L80,24 L0,24 z" />
+    <path
+        android:fillColor="#B6D4DB"
+        android:pathData="M0,56 L80,56 L80,62 L0,62 z" />
+    <path
+        android:fillColor="#B6D4DB"
+        android:pathData="M18,0 L24,0 L24,80 L18,80 z" />
+    <path
+        android:fillColor="#B6D4DB"
+        android:pathData="M58,0 L64,0 L64,80 L58,80 z" />
+    <!-- Diagonal road -->
+    <path
+        android:fillColor="#CCE3E8"
+        android:pathData="M5,5 L15,5 L75,65 L75,75 L65,75 L5,15 z" />
+    <!-- Pin shadow -->
+    <path
+        android:fillColor="#00000022"
+        android:pathData="M40,52 m-6,0 a6,3 0 1,0 12,0 a6,3 0 1,0 -12,0" />
+    <!-- Pin -->
+    <path
+        android:fillColor="#FF3B30"
+        android:pathData="M40,28 C44.42,28 48,31.58 48,36 C48,42 40,52 40,52 C40,52 32,42 32,36 C32,31.58 35.58,28 40,28 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,32.5 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>

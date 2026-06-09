@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skeleton placeholder matching viewholder_popular.xml shape exactly -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:orientation="vertical">
+
+    <!-- Image placeholder -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:background="@drawable/bg_skeleton_round" />
+
+    <!-- Text placeholders -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="4dp">
+
+        <!-- Title line -->
+        <View
+            android:layout_width="100dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_skeleton_round" />
+
+        <!-- Seller line -->
+        <View
+            android:layout_width="70dp"
+            android:layout_height="12dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_skeleton_round" />
+
+        <!-- Price line -->
+        <View
+            android:layout_width="55dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_skeleton_round" />
+
+    </LinearLayout>
+
+</LinearLayout>

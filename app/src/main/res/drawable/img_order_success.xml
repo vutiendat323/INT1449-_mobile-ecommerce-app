@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Lavender background circle -->
+    <path
+        android:fillColor="#EDE7FF"
+        android:pathData="M0,100 A100,100 0 0,1 200,100 A100,100 0 0,1 0,100 Z" />
+
+    <!-- Bag handles (single arch, purple stroke) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M74,88 C74,62 88,54 100,54 C112,54 126,62 126,88"
+        android:strokeColor="#4B47CC"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+
+    <!-- Bag body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56,88 L56,163 Q56,167 60,167 L140,167 Q144,167 144,163 L144,88 Z"
+        android:strokeColor="#D0C8FF"
+        android:strokeWidth="1.5" />
+
+    <!-- Bag top fold line -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M56,105 L144,105"
+        android:strokeColor="#EDE7FF"
+        android:strokeWidth="2" />
+
+    <!-- Bag center 4-pointed star decoration -->
+    <path
+        android:fillColor="#D8D0FF"
+        android:pathData="M100,122 L103,129 L110,132 L103,135 L100,142 L97,135 L90,132 L97,129 Z" />
+
+    <!-- Success badge: purple circle (bottom-right of bag) -->
+    <path
+        android:fillColor="#4B47CC"
+        android:pathData="M114,151 A18,18 0 0,1 150,151 A18,18 0 0,1 114,151 Z" />
+
+    <!-- Success badge: white checkmark -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M123,151 L129,157 L141,144"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3" />
+
+    <!-- Sparkle top-left -->
+    <path
+        android:fillColor="#9B8FD4"
+        android:pathData="M44,52 L46,47 L48,52 L53,54 L48,56 L46,61 L44,56 L39,54 Z" />
+
+    <!-- Sparkle top-right (smaller) -->
+    <path
+        android:fillColor="#B8AEED"
+        android:pathData="M156,60 L157.5,56 L159,60 L163,61.5 L159,63 L157.5,67 L156,63 L152,61.5 Z" />
+
+    <!-- Dot accent top-right -->
+    <path
+        android:fillColor="#B8AEED"
+        android:pathData="M168,42 A5,5 0 0,1 178,42 A5,5 0 0,1 168,42 Z" />
+
+    <!-- Dot accent left -->
+    <path
+        android:fillColor="#9B8FD4"
+        android:pathData="M26,70 A4,4 0 0,1 34,70 A4,4 0 0,1 26,70 Z" />
+
+</vector>

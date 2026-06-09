@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_cart"
+    app:startDestination="@id/cartFragment">
+
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.app.Fragment.Shop.CartFragment"
+        android:label="Cart"
+        tools:layout="@layout/fragment_cart">
+        <action
+            android:id="@+id/action_cartFragment_to_productDetailFragment"
+            app:destination="@id/productDetailFragment" />
+        <action
+            android:id="@+id/action_cartFragment_to_paymentFragment"
+            app:destination="@id/paymentFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="com.example.app.Fragment.Shop.ProductDetailFragment"
+        android:label="ProductDetailFragment"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="product"
+            app:argType="com.example.app.Domain.Model.Product" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/paymentFragment"
+        android:name="com.example.app.Fragment.Shop.PaymentFragment"
+        android:label="PaymentFragment"
+        tools:layout="@layout/fragment_payment">
+        <argument
+            android:name="totalPrice"
+            app:argType="float" />
+        <argument
+            android:name="products"
+            app:argType="com.example.app.Domain.Model.Cart[]" />
+        <action
+            android:id="@+id/action_paymentFragment_to_addressSelectionFragment"
+            app:destination="@id/addressSelectionFragment" />
+        <action
+            android:id="@+id/action_paymentFragment_to_productDetailFragment"
+            app:destination="@id/productDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addressSelectionFragment"
+        android:name="com.example.app.Fragment.Shop.AddressSelectionFragment"
+        android:label="AddressSelectionFragment"
+        tools:layout="@layout/fragment_address_selection">
+        <action
+            android:id="@+id/action_addressSelectionFragment_to_countryPickerFragment"
+            app:destination="@id/countryPickerFragment_cart" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/countryPickerFragment_cart"
+        android:name="com.example.app.Fragment.Shop.CountryPickerFragment"
+        android:label="CountryPickerFragment"
+        tools:layout="@layout/fragment_country_picker">
+        <argument
+            android:name="current_country"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+</navigation>

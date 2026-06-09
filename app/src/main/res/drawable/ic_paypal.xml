@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Dark blue P -->
+    <path
+        android:fillColor="#003087"
+        android:pathData="M4,5 L4,27 L8,27 L8,15.5 Q17,15.5 17,10 Q17,5 8,5 Z" />
+    <!-- Light blue P (offset right-down) -->
+    <path
+        android:fillColor="#009CDE"
+        android:pathData="M9,9 L9,27 L13,27 L13,19.5 Q22,19.5 22,14 Q22,9 13,9 Z" />
+</vector>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_profile"
+    app:startDestination="@id/profileFragment">
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.app.Fragment.Shop.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_editProfileFragment"
+            app:destination="@id/editProfileFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_changePasswordFragment"
+            app:destination="@id/changePasswordFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_languageFragment"
+            app:destination="@id/languageFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_legalFragment"
+            app:destination="@id/legalFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_shippingAddressFragment"
+            app:destination="@id/shippingAddressFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_ordersFragment"
+            app:destination="@id/ordersFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_notificationFragment"
+            app:destination="@id/notificationFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_notificationSettingsFragment"
+            app:destination="@id/notificationSettingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.example.app.Fragment.Shop.EditProfileFragment"
+        android:label="EditProfile"
+        tools:layout="@layout/fragment_edit_profile">
+        <action
+            android:id="@+id/action_editProfileFragment_to_profileFragment"
+            app:destination="@id/profileFragment"
+            app:popUpTo="@id/profileFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/changePasswordFragment"
+        android:name="com.example.app.Fragment.Shop.ChangePasswordFragment"
+        android:label="ChangePassword"
+        tools:layout="@layout/fragment_change_password">
+        <action
+            android:id="@+id/action_changePasswordFragment_to_profileFragment"
+            app:destination="@id/profileFragment"
+            app:popUpTo="@id/profileFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/languageFragment"
+        android:name="com.example.app.Fragment.Shop.LanguageFragment"
+        android:label="Language"
+        tools:layout="@layout/fragment_language" />
+
+    <fragment
+        android:id="@+id/legalFragment"
+        android:name="com.example.app.Fragment.Shop.LegalFragment"
+        android:label="Legal"
+        tools:layout="@layout/fragment_legal" />
+
+    <fragment
+        android:id="@+id/shippingAddressFragment"
+        android:name="com.example.app.Fragment.Shop.ShippingAddressFragment"
+        android:label="ShippingAddressFragment"
+        tools:layout="@layout/fragment_shipping_address">
+        <action
+            android:id="@+id/action_shippingAddressFragment_to_countryPickerFragment"
+            app:destination="@id/countryPickerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/countryPickerFragment"
+        android:name="com.example.app.Fragment.Shop.CountryPickerFragment"
+        android:label="CountryPickerFragment"
+        tools:layout="@layout/fragment_country_picker" />
+
+    <fragment
+        android:id="@+id/notificationFragment"
+        android:name="com.example.app.Fragment.Account.NotificationFragment"
+        android:label="Notification"
+        tools:layout="@layout/fragment_notification" />
+
+    <fragment
+        android:id="@+id/notificationSettingsFragment"
+        android:name="com.example.app.Fragment.Account.NotificationSettingsFragment"
+        android:label="NotificationSettings"
+        tools:layout="@layout/fragment_notification_settings" />
+
+    <fragment
+        android:id="@+id/ordersFragment"
+        android:name="com.example.app.Fragment.Account.OrdersFragment"
+        android:label="OrdersFragment"
+        tools:layout="@layout/fragment_orders">
+        <action
+            android:id="@+id/action_ordersFragment_to_orderDetailFragment"
+            app:destination="@id/orderDetailFragment" />
+        <action
+            android:id="@+id/action_ordersFragment_to_orderTrackingFragment"
+            app:destination="@id/orderTrackingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderDetailFragment"
+        android:name="com.example.app.Fragment.Account.OrderDetailFragment"
+        android:label="OrderDetailFragment"
+        tools:layout="@layout/fragment_order_detail">
+        <argument
+            android:name="order"
+            app:argType="com.example.app.Domain.Model.Order" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderTrackingFragment"
+        android:name="com.example.app.Fragment.Account.OrderTrackingFragment"
+        android:label="OrderTrackingFragment"
+        tools:layout="@layout/fragment_order_tracking">
+        <argument
+            android:name="order"
+            app:argType="com.example.app.Domain.Model.Order" />
+        <action
+            android:id="@+id/action_orderTrackingFragment_to_productDetailFragment"
+            app:destination="@id/productDetailFragment" />
+    </fragment>
+
+    <!-- Reachable by tapping a product in Track Order — mirrors the
+         productDetail subgraph used by the home/saved/search/cart tabs. -->
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="com.example.app.Fragment.Shop.ProductDetailFragment"
+        android:label="ProductDetailFragment"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="product"
+            app:argType="com.example.app.Domain.Model.Product" />
+        <action
+            android:id="@+id/action_productDetailFragment_to_reviewsFragment"
+            app:destination="@id/reviewsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/reviewsFragment"
+        android:name="com.example.app.Fragment.Shop.ReviewsFragment"
+        android:label="ReviewsFragment"
+        tools:layout="@layout/fragment_reviews">
+        <argument
+            android:name="productId"
+            app:argType="long" />
+    </fragment>
+
+</navigation>

@@ -1,0 +1,4 @@
+/build
+
+# Firebase config — contains a real API key, do NOT commit. Share a template instead.
+google-services.json

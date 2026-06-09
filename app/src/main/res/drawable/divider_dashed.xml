@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Vector dashed divider. Replaces shape="line" + dashWidth/dashGap, which is
+    flaky on hardware-accelerated views even with layerType="software".
+    36 dashes at 6 units wide, 4 units gap, in a 360-unit viewport — stretches
+    cleanly to any standard phone width.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="1dp"
+    android:viewportWidth="360"
+    android:viewportHeight="1">
+    <path
+        android:fillColor="#9E9E9E"
+        android:pathData="M0,0 h6 v1 h-6 z M10,0 h6 v1 h-6 z M20,0 h6 v1 h-6 z M30,0 h6 v1 h-6 z M40,0 h6 v1 h-6 z M50,0 h6 v1 h-6 z M60,0 h6 v1 h-6 z M70,0 h6 v1 h-6 z M80,0 h6 v1 h-6 z M90,0 h6 v1 h-6 z M100,0 h6 v1 h-6 z M110,0 h6 v1 h-6 z M120,0 h6 v1 h-6 z M130,0 h6 v1 h-6 z M140,0 h6 v1 h-6 z M150,0 h6 v1 h-6 z M160,0 h6 v1 h-6 z M170,0 h6 v1 h-6 z M180,0 h6 v1 h-6 z M190,0 h6 v1 h-6 z M200,0 h6 v1 h-6 z M210,0 h6 v1 h-6 z M220,0 h6 v1 h-6 z M230,0 h6 v1 h-6 z M240,0 h6 v1 h-6 z M250,0 h6 v1 h-6 z M260,0 h6 v1 h-6 z M270,0 h6 v1 h-6 z M280,0 h6 v1 h-6 z M290,0 h6 v1 h-6 z M300,0 h6 v1 h-6 z M310,0 h6 v1 h-6 z M320,0 h6 v1 h-6 z M330,0 h6 v1 h-6 z M340,0 h6 v1 h-6 z M350,0 h6 v1 h-6 z" />
+</vector>

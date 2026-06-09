@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Language screen -->
+    <string name="g_back">Quay lại</string>
+    <string name="g_language">Ngôn ngữ</string>
+    <string name="lang_select_title">Chọn ngôn ngữ</string>
+    <string name="lang_select_subtitle">Chọn ngôn ngữ hiển thị bạn muốn sử dụng</string>
+
+    <!-- App name -->
+    <string name="kutuku_app_name">Kutuku</string>
+    <string name="kutuku_tagline">Mua sắm tại nhà</string>
+
+    <!-- Navigation -->
+    <string name="g_home">Trang chủ</string>
+    <string name="g_search">Tìm kiếm</string>
+    <string name="g_cart">Giỏ hàng</string>
+    <string name="g_profile">Tài khoản</string>
+
+    <!-- Auth -->
+    <string name="login_title">Đăng nhập</string>
+    <string name="login_subtitle">Vui lòng đăng nhập với tài khoản đã đăng ký</string>
+    <string name="register_title">Tạo tài khoản</string>
+    <string name="register_subtitle">Bắt đầu mua sắm với tài khoản mới</string>
+    <string name="btn_login">Đăng nhập</string>
+    <string name="btn_create_account">Tạo tài khoản</string>
+    <string name="dont_have_account">Chưa có tài khoản? Đăng ký</string>
+    <string name="already_have_account">Đã có tài khoản? Đăng nhập</string>
+    <string name="forgot_password_link">Quên mật khẩu?</string>
+    <string name="label_username">Tên người dùng</string>
+    <string name="label_email_or_phone">Email hoặc số điện thoại</string>
+    <string name="label_password">Mật khẩu</string>
+    <string name="hint_username">Tạo tên người dùng</string>
+    <string name="hint_email_or_phone">Nhập email hoặc số điện thoại</string>
+    <string name="hint_password">Tạo mật khẩu</string>
+    <string name="hint_confirm_password">Xác nhận mật khẩu</string>
+    <string name="hint_login_email">Nhập email hoặc số điện thoại</string>
+    <string name="hint_login_password">Nhập mật khẩu</string>
+    <string name="or_sign_up_with">Hoặc đăng ký với</string>
+    <string name="or_using_other_method">Hoặc dùng phương thức khác</string>
+
+    <!-- Forgot password -->
+    <string name="forgot_password_title">Quên mật khẩu</string>
+    <string name="forgot_password_subtitle">Nhập email hoặc số điện thoại của bạn</string>
+    <string name="btn_send_code">Gửi mã</string>
+    <string name="g_reset_password">Đặt lại mật khẩu</string>
+    <string name="g_password_reset">Chúng tôi đã gửi link đặt lại mật khẩu đến email của bạn</string>
+
+    <!-- Verification -->
+    <string name="verification_title">Mã xác nhận</string>
+    <string name="verification_subtitle">Chúng tôi đã gửi mã xác nhận đến</string>
+    <string name="btn_submit">Xác nhận</string>
+    <string name="resend_code">Chưa nhận được mã? Gửi lại</string>
+
+    <!-- Register success -->
+    <string name="register_success_title">Đăng ký thành công</string>
+    <string name="register_success_subtitle">Chúc mừng, tài khoản của bạn đã được tạo thành công.</string>
+    <string name="btn_go_to_homepage">Đến trang chủ</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Bộ sưu tập sản phẩm mới nhất</string>
+    <string name="onboarding_title_2">Đủ màu sắc và kích cỡ cho bạn</string>
+    <string name="onboarding_title_3">Tìm trang phục phù hợp nhất</string>
+    <string name="kutuku_create_account">Tạo tài khoản</string>
+    <string name="kutuku_already_have_account">Đã có tài khoản</string>
+
+    <!-- Cart -->
+    <string name="g_my_cart">Giỏ hàng của tôi</string>
+    <string name="g_checkout">Thanh toán</string>
+    <string name="g_total">Tổng cộng:</string>
+    <string name="g_your_shopping_cart_is_empty">Giỏ hàng của bạn\n đang trống</string>
+    <string name="g_delete_item">Xoá sản phẩm</string>
+    <string name="g_are_you_sure_you_want_to_delete_this_item_from_cart">Bạn có chắc muốn xoá sản phẩm này khỏi giỏ hàng?</string>
+    <string name="g_no">Không</string>
+    <string name="g_yes">Có</string>
+    <string name="g_add_to_cart">Thêm vào giỏ</string>
+    <string name="g_add_to_card">Thêm vào giỏ</string>
+    <string name="g_added">Đã thêm</string>
+    <string name="g_already_added">Sản phẩm đã có trong giỏ hàng</string>
+    <string name="g_please_select_color">Vui lòng chọn màu</string>
+    <string name="g_please_select_size">Vui lòng chọn size</string>
+    <string name="product_added">Đã thêm sản phẩm vào giỏ hàng</string>
+
+    <!-- Product -->
+    <string name="g_color">Màu sắc</string>
+    <string name="g_size">Kích cỡ</string>
+    <string name="g_products">Sản phẩm</string>
+    <string name="g_see_product">Xem sản phẩm</string>
+    <string name="g_best_products">Sản phẩm nổi bật</string>
+    <string name="g_best_deals">Ưu đãi tốt nhất</string>
+
+    <!-- Search -->
+    <string name="g_search_now">Tìm ngay</string>
+
+    <!-- Orders -->
+    <string name="g_orders">Đơn hàng</string>
+    <string name="g_all_orders">Tất cả đơn hàng</string>
+    <string name="g_order">Đặt hàng</string>
+    <string name="g_order_details">Chi tiết đơn hàng</string>
+    <string name="g_order_placed">Đã đặt hàng</string>
+    <string name="g_shipped">Đang giao</string>
+    <string name="g_delivered">Đã giao</string>
+    <string name="g__track_order">Theo dõi đơn hàng</string>
+    <string name="g_place_order">Đặt hàng</string>
+    <string name="g_place_order_confirmation">Bạn có chắc muốn đặt hàng?</string>
+    <string name="g_confirm">Xác nhận</string>
+    <string name="g_no_orders_to_show">Không có đơn hàng nào</string>
+    <string name="all_your_orders">Tất cả đơn hàng của bạn\n trong một nơi</string>
+    <string name="g_payment_failed">Đặt hàng thất bại!</string>
+    <string name="g_payment_success">Đặt hàng thành công</string>
+    <string name="g_track_order">Bạn có thể theo dõi đơn hàng trong phần Tài khoản → Đơn hàng.</string>
+
+    <!-- Payment -->
+    <string name="g_payment_methods">Phương thức thanh toán</string>
+    <string name="g_shipping">Giao hàng</string>
+
+    <!-- Address -->
+    <string name="address_location">Địa chỉ</string>
+    <string name="full_name">Họ và tên</string>
+    <string name="addresses">Địa chỉ</string>
+    <string name="g_address">Địa chỉ</string>
+    <string name="g_full_name">Họ và tên</string>
+    <string name="g_city">Thành phố</string>
+    <string name="g_phone">Số điện thoại</string>
+    <string name="g_state">Tỉnh/Thành</string>
+    <string name="g_save">Lưu</string>
+    <string name="g_address_location_ie_home">Loại địa chỉ (VD: Nhà riêng)</string>
+    <string name="g_update">Cập nhật</string>
+    <string name="g_select_address_error">Vui lòng chọn hoặc thêm địa chỉ!</string>
+    <string name="g_billing">Thanh toán &amp; Địa chỉ</string>
+    <string name="street">Đường</string>
+    <string name="city">Thành phố</string>
+
+    <!-- Profile / Settings -->
+    <string name="g_settings">Cài đặt</string>
+    <string name="g_edit_personal_details">Chỉnh sửa thông tin</string>
+    <string name="g_edit_profile">Chỉnh sửa hồ sơ</string>
+    <string name="g_change_forgot_password">Đổi / Quên mật khẩu</string>
+    <string name="g_notifications">Thông báo</string>
+    <string name="g_regional">Khu vực</string>
+    <string name="g_logout">Đăng xuất</string>
+    <string name="g_version">Phiên bản</string>
+    <string name="g_categories">Danh mục</string>
+    <string name="select_profile_image">Chọn ảnh đại diện</string>
+    <string name="g_cant_change_email_message">Bạn không thể thay đổi địa chỉ email. Vui lòng liên hệ chúng tôi nếu cần.</string>
+
+    <!-- Change password -->
+    <string name="create_new_password_title">Tạo mật khẩu mới</string>
+    <string name="create_new_password_subtitle">Mật khẩu mới phải khác mật khẩu cũ của bạn.</string>
+    <string name="hint_new_password">Mật khẩu mới</string>
+    <string name="btn_change_password">Đổi mật khẩu</string>
+
+    <!-- Common -->
+    <string name="g_cancel">Huỷ</string>
+    <string name="g_send">Gửi</string>
+    <string name="g_delete">Xoá</string>
+    <string name="g_check_your_email">Kiểm tra email</string>
+    <string name="error_occurred">Đã xảy ra lỗi</string>
+    <string name="g_coming_soon">Tính năng này chưa khả dụng</string>
+    <string name="order_error_message">Vui lòng thử lại sau.</string>
+    <string name="place_order_error">Có lỗi xảy ra, vui lòng thử lại sau.</string>
+    <string name="g_email">Email</string>
+    <string name="g_password">Password</string>
+    <string name="g_forgot_password">Quên mật khẩu?</string>
+    <string name="g_log_in">Đăng nhập</string>
+    <string name="g_register">Đăng ký</string>
+    <string name="g_first_name">Tên</string>
+    <string name="first_name_cant_be_empty">Tên không được để trống</string>
+    <string name="last_name_cant_be_empty">Họ không được để trống</string>
+    <string name="email_cant_be_empty">Email không được để trống</string>
+    <string name="password_cant_be_empty">Mật khẩu không được để trống</string>
+    <string name="password_at_least_six">Mật khẩu phải có ít nhất 6 ký tự</string>
+    <string name="valid_email">Email không hợp lệ</string>
+    <string name="signed_up_successfully">Tạo tài khoản thành công, hãy đăng nhập</string>
+    <string name="kutuku_version">Phiên bản 0.0.1</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_search">Tìm kiếm</string>
+    <string name="nav_saved">Đã lưu</string>
+    <string name="nav_cart">Giỏ hàng</string>
+    <string name="nav_account">Tài khoản</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_general">Chung</string>
+    <string name="settings_edit_profile">Chỉnh sửa hồ sơ</string>
+    <string name="settings_change_password">Đổi mật khẩu</string>
+    <string name="settings_notifications">Thông báo</string>
+    <string name="settings_my_orders">Đơn hàng của tôi</string>
+    <string name="settings_shipping_address">Địa chỉ giao hàng</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_preferences">Tuỳ chọn</string>
+    <string name="settings_legal">Điều khoản &amp; Chính sách</string>
+    <string name="settings_logout">Đăng xuất</string>
+    <string name="lang_name_english">English</string>
+    <string name="lang_name_vietnamese">Tiếng Việt</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Chào, %1$s</string>
+    <string name="home_lets_go_shopping">Cùng đi mua sắm nào</string>
+    <string name="home_tab_home">Trang chủ</string>
+    <string name="home_tab_category">Danh mục</string>
+    <string name="home_new_arrivals">Hàng mới về 🔥</string>
+    <string name="see_all">Xem tất cả</string>
+    <string name="product_count">%1$s sản phẩm</string>
+
+    <!-- Search -->
+    <string name="search_hint">Tìm kiếm...</string>
+    <string name="search_last">Tìm kiếm gần đây</string>
+    <string name="clear_all">Xoá tất cả</string>
+    <string name="search_no_recent">Chưa có tìm kiếm nào</string>
+    <string name="search_popular">Tìm kiếm phổ biến</string>
+    <string name="tab_all">Tất cả</string>
+    <string name="tab_latest">Mới nhất</string>
+    <string name="tab_most_popular">Phổ biến nhất</string>
+    <string name="tab_cheapest">Giá rẻ nhất</string>
+    <string name="search_no_results">Không tìm thấy kết quả!</string>
+    <string name="search_no_results_sub">Thử từ khoá tương tự hoặc tổng quát hơn.</string>
+    <string name="order_count">%1$d lượt mua</string>
+    <string name="badge_hot">Hot</string>
+    <string name="badge_new">Mới</string>
+    <string name="badge_popular">Phổ biến</string>
+    <string name="trending">Thịnh hành</string>
+
+    <!-- Payment -->
+    <string name="payment_method_title">Phương thức thanh toán</string>
+    <string name="cod_label">Thanh toán khi nhận hàng</string>
+    <string name="cod_subtitle">Trả tiền khi nhận hàng</string>
+    <string name="confirm_payment">Xác nhận thanh toán</string>
+
+    <!-- Saved / Favorites -->
+    <string name="favorite_title">Yêu thích</string>
+    <string name="favorite_search_hint">Tìm kiếm sản phẩm...</string>
+    <string name="favorite_empty">Chưa có sản phẩm đã lưu!</string>
+    <string name="favorite_empty_sub">Bạn chưa lưu sản phẩm nào.\nHãy về trang chủ và thêm sản phẩm.</string>
+
+    <!-- Cart -->
+    <string name="cart_title">Giỏ hàng của tôi</string>
+    <string name="cart_empty">Giỏ hàng trống!</string>
+    <string name="cart_empty_sub">Sản phẩm bạn thêm sẽ hiển thị ở đây.</string>
+    <string name="cart_promo_hint">Nhập mã giảm giá</string>
+    <string name="cart_subtotal">Tạm tính</string>
+    <string name="cart_shipping">Phí vận chuyển</string>
+    <string name="cart_total">Tổng cộng</string>
+    <string name="cart_checkout">Thanh toán</string>
+
+    <!-- Orders -->
+    <string name="orders_title">Đơn hàng của tôi</string>
+    <string name="orders_ongoing">Đang xử lý</string>
+    <string name="orders_completed">Hoàn tất</string>
+    <string name="orders_no_ongoing">Chưa có đơn đang xử lý!</string>
+    <string name="orders_no_ongoing_sub">Hiện bạn chưa có đơn hàng nào đang xử lý.</string>
+    <string name="orders_no_completed">Chưa có đơn hoàn tất!</string>
+    <string name="orders_no_completed_sub">Bạn chưa có đơn hàng nào hoàn tất.</string>
+
+    <!-- Change password -->
+    <string name="cp_title">Đổi mật khẩu</string>
+    <string name="cp_current">Mật khẩu hiện tại</string>
+    <string name="cp_current_hint">Nhập mật khẩu hiện tại</string>
+    <string name="cp_new">Mật khẩu mới</string>
+    <string name="cp_new_hint">Nhập mật khẩu mới</string>
+    <string name="cp_confirm">Xác nhận mật khẩu</string>
+    <string name="cp_confirm_hint">Nhập lại mật khẩu mới</string>
+    <string name="cp_change_now">Đổi ngay</string>
+
+    <!-- Edit profile -->
+    <string name="ep_title">Chỉnh sửa hồ sơ</string>
+    <string name="ep_username">Tên đăng nhập</string>
+    <string name="ep_username_hint">Nhập tên đăng nhập</string>
+    <string name="ep_email">Email hoặc số điện thoại</string>
+    <string name="ep_email_hint">Email hoặc SĐT</string>
+    <string name="ep_full_name">Họ và tên</string>
+    <string name="ep_full_name_hint">Nhập họ và tên</string>
+    <string name="ep_phone">Số điện thoại</string>
+    <string name="ep_phone_hint">Nhập số điện thoại</string>
+    <string name="ep_account_linked">Tài khoản liên kết</string>
+    <string name="ep_save_changes">Lưu thay đổi</string>
+
+    <!-- Legal -->
+    <string name="legal_title">Điều khoản &amp; Chính sách</string>
+    <string name="legal_terms">Điều khoản</string>
+    <string name="legal_changes">Thay đổi về Dịch vụ và/hoặc Điều khoản:</string>
+    <string name="legal_privacy">Chính sách bảo mật</string>
+    <string name="filter_title">Bộ lọc</string>
+    <string name="filter_price">Giá</string>
+    <string name="filter_color">Màu sắc</string>
+    <string name="filter_location">Khu vực</string>
+    <string name="filter_apply">Áp dụng bộ lọc</string>
+    <string name="addr_edit_title">Chỉnh sửa địa chỉ</string>
+    <string name="addr_country">Tỉnh / Thành phố</string>
+    <string name="addr_address">Địa chỉ</string>
+    <string name="addr_city">Phường / Thành phố</string>
+    <string name="addr_postcode">Mã bưu chính</string>
+    <string name="addr_phone">Số điện thoại</string>
+    <string name="addr_make_default">Đặt làm địa chỉ mặc định</string>
+    <string name="addr_apply">Lưu thay đổi</string>
+    <string name="addr_new">Địa chỉ mới</string>
+    <string name="addr_saved">Địa chỉ đã lưu</string>
+    <string name="addr_add_new">Thêm địa chỉ mới</string>
+    <string name="addr_choose_country">Chọn tỉnh / thành phố</string>
+    <string name="addr_hint_street">Số nhà, tên đường</string>
+    <string name="addr_hint_city">Thành phố</string>
+    <string name="addr_hint_postcode">Mã bưu chính</string>
+    <string name="addr_hint_phone">Số điện thoại</string>
+    <string name="addr_hint_required">Bắt buộc</string>
+    <string name="review_title">Viết đánh giá</string>
+    <string name="review_q">Đơn hàng của bạn thế nào?</string>
+    <string name="review_sub">Vui lòng cho điểm và để lại nhận xét.</string>
+    <string name="review_hint">Viết nhận xét của bạn...</string>
+    <string name="review_submit">Gửi</string>
+    <string name="order_success_title">Đặt hàng thành công</string>
+    <string name="order_success_sub">Đơn của bạn sẽ được đóng gói và giao tới trong 3–4 ngày</string>
+    <string name="order_tracking">Theo dõi đơn hàng</string>
+    <string name="logout_confirm">Bạn có chắc muốn đăng xuất?</string>
+    <string name="logout_btn">Đăng xuất</string>
+    <string name="common_cancel">Huỷ</string>
+    <string name="common_send">Gửi</string>
+    <string name="forgot_pw_title">Quên mật khẩu</string>
+    <string name="forgot_pw_email_hint">Email</string>
+    <string name="addrsel_title">Địa chỉ</string>
+    <string name="addrsel_choose_location">Chọn vị trí của bạn</string>
+    <string name="addrsel_subtitle">Hãy chọn địa chỉ giao hàng bên dưới để bắt đầu.</string>
+    <string name="addrsel_select_location">Chọn vị trí</string>
+    <string name="addrsel_confirm">Xác nhận</string>
+    <string name="billing_title">Thanh toán</string>
+    <string name="billing_payment_methods">Phương thức thanh toán</string>
+    <string name="billing_cod_note">Hiện chỉ hỗ trợ thanh toán khi nhận hàng (COD).</string>
+    <string name="billing_shipping_address">Địa chỉ giao hàng</string>
+    <string name="billing_total">Tổng cộng</string>
+    <string name="billing_place_order">Đặt hàng</string>
+    <string name="country_picker_title">Địa chỉ</string>
+    <string name="country_picker_subtitle">Tỉnh / Thành phố</string>
+    <string name="detail_title">Chi tiết sản phẩm</string>
+    <string name="detail_price">Giá</string>
+    <string name="detail_add_to_cart">Thêm vào giỏ</string>
+    <string name="detail_size">Kích cỡ</string>
+    <string name="detail_description">Mô tả</string>
+    <string name="detail_read_more">Xem thêm</string>
+    <string name="detail_read_less">Thu gọn</string>
+    <string name="detail_in_stock">Còn hàng</string>
+    <string name="li_main_page">Trang chính</string>
+    <string name="li_all_products">Tất cả sản phẩm</string>
+    <string name="li_best_sellers">Bán chạy</string>
+    <string name="li_popular_products">Sản phẩm phổ biến</string>
+    <string name="li_no_products">Không tìm thấy sản phẩm</string>
+    <string name="login_google">Đăng nhập với Google</string>
+    <string name="login_facebook">Đăng nhập với Facebook</string>
+    <string name="register_other_method">Hoặc dùng cách khác</string>
+    <string name="register_google">Đăng ký với Google</string>
+    <string name="register_facebook">Đăng ký với Facebook</string>
+    <string name="notif_title">Thông báo</string>
+    <string name="notif_recent">Gần đây</string>
+    <string name="notif_empty">Chưa có thông báo</string>
+    <string name="notif_empty_sub">Chúng tôi sẽ báo khi có thông tin mới.</string>
+    <string name="ns_payment">Thanh toán</string>
+    <string name="ns_tracking">Vận chuyển</string>
+    <string name="ns_complete_order">Hoàn tất đơn</string>
+    <string name="ns_notification">Thông báo</string>
+    <string name="od_full_name">Họ và tên</string>
+    <string name="od_phone">Điện thoại</string>
+    <string name="od_products">Sản phẩm</string>
+    <string name="od_cancel_order">Huỷ đơn</string>
+    <string name="od_total">Tổng cộng</string>
+    <string name="ot_title">Theo dõi đơn</string>
+    <string name="ot_order_details">Chi tiết đơn hàng</string>
+    <string name="ot_expected_delivery">Ngày giao dự kiến</string>
+    <string name="ot_order_id">Mã đơn hàng</string>
+    <string name="ot_payment">Thanh toán</string>
+    <string name="ot_order_status">Trạng thái đơn</string>
+    <string name="ot_placed">Đã đặt hàng</string>
+    <string name="ot_packed">Đã đóng gói</string>
+    <string name="ot_shipped">Đã giao vận chuyển</string>
+    <string name="ot_out_for_delivery">Đang giao</string>
+    <string name="ot_delivered">Đã giao</string>
+    <string name="payment_title">Thanh toán</string>
+    <string name="payment_address">Địa chỉ</string>
+    <string name="payment_edit">Sửa</string>
+    <string name="payment_checkout_now">Thanh toán ngay</string>
+    <string name="reviews_title">Đánh giá</string>
+    <string name="reviews_most_relevant">Liên quan nhất</string>
+    <string name="verification_only">Xác thực</string>
+    <string name="vh_leave_review">Đánh giá</string>
+    <string name="products_title">Sản phẩm (%1$d)</string>
+    <string name="toast_cart_empty">Giỏ hàng của bạn đang trống</string>
+    <string name="toast_shipping_saved">Đã lưu địa chỉ giao hàng</string>
+    <string name="toast_profile_updated">Cập nhật hồ sơ thành công</string>
+    <string name="toast_select_address">Vui lòng chọn địa chỉ</string>
+    <string name="toast_select_color">Vui lòng chọn màu</string>
+    <string name="toast_enter_current_pw">Vui lòng nhập mật khẩu hiện tại</string>
+    <string name="toast_enter_new_pw">Vui lòng nhập mật khẩu mới</string>
+    <string name="toast_pw_mismatch">Mật khẩu không khớp</string>
+    <string name="toast_pw_min">Mật khẩu phải có ít nhất 6 ký tự</string>
+    <string name="toast_pw_changed">Đổi mật khẩu thành công</string>
+    <string name="toast_login_failed">Đăng nhập thất bại</string>
+    <string name="toast_cart_details_error">Không thể tải chi tiết giỏ hàng.</string>
+    <string name="toast_address_added">Đã thêm địa chỉ</string>
+    <string name="toast_added_to_cart">Đã thêm vào giỏ hàng!</string>
+    <string name="toast_no_email_app">Không tìm thấy ứng dụng email</string>
+    <string name="reviews_sort_newest">Mới nhất</string>
+    <string name="reviews_sort_highest">Điểm cao nhất</string>
+    <string name="reviews_sort_lowest">Điểm thấp nhất</string>
+</resources>

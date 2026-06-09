@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="320dp"
+    android:viewportWidth="360"
+    android:viewportHeight="320">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#EDF2F4"
+        android:pathData="M0,0h360v320h-360z" />
+
+    <!-- Green park top-right -->
+    <path
+        android:fillColor="#C8E6C9"
+        android:pathData="M250,30 C268,30 285,40 290,55 L290,90 L240,90 L240,50 C240,40 245,30 250,30 Z" />
+
+    <!-- Green park top-left -->
+    <path
+        android:fillColor="#C8E6C9"
+        android:pathData="M20,40 L70,40 L70,70 L20,70 Z" />
+
+    <!-- Green park bottom -->
+    <path
+        android:fillColor="#C8E6C9"
+        android:pathData="M280,200 C310,200 330,220 330,250 L330,290 L280,290 Z" />
+
+    <!-- Horizontal road 1 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,90 L360,90 L360,108 L0,108 Z" />
+
+    <!-- Horizontal road 2 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,160 L360,160 L360,170 L0,170 Z" />
+
+    <!-- Horizontal road 3 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,220 L360,220 L360,230 L0,230 Z" />
+
+    <!-- Vertical road 1 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M80,0 L92,0 L92,320 L80,320 Z" />
+
+    <!-- Vertical road 2 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M170,0 L178,0 L178,320 L170,320 Z" />
+
+    <!-- Vertical road 3 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M250,0 L258,0 L258,320 L250,320 Z" />
+
+    <!-- Diagonal road -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,290 L8,300 L100,200 L92,192 Z" />
+
+    <!-- Route path (purple) - from origin to destination -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M50,100 L50,165 L172,165 L172,225 L255,225 L255,255"
+        android:strokeColor="#4B47CC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4" />
+
+</vector>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Red circle (left) -->
+    <path
+        android:fillColor="#EB001B"
+        android:pathData="M13,16 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <!-- Yellow circle (right) -->
+    <path
+        android:fillColor="#F79E1B"
+        android:pathData="M19,16 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"
+        android:fillAlpha="0.92" />
+    <!-- Orange overlap -->
+    <path
+        android:fillColor="#FF5F00"
+        android:pathData="M16,11 C17.7,12.3 18.83,14.03 18.83,16 C18.83,17.97 17.7,19.7 16,21 C14.3,19.7 13.17,17.97 13.17,16 C13.17,14.03 14.3,12.3 16,11 Z" />
+</vector>

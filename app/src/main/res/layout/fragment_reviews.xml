@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical">
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:scaleType="centerInside"
+            android:src="@drawable/back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins"
+            android:gravity="center"
+            android:text="@string/reviews_title"
+            android:textColor="#1A1A1A"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnBell"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Notifications"
+            android:scaleType="centerInside"
+            android:src="@drawable/bell_icon"
+            android:tint="#1A1A1A" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F0F0F0" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ── Rating summary ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="20dp">
+
+                <!-- Score row: big number + stars + count -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="16dp">
+
+                    <TextView
+                        android:id="@+id/tvOverallScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
+                        android:paddingEnd="16dp"
+                        android:textColor="#1A1A1A"
+                        android:textSize="56sp"
+                        android:textStyle="bold"
+                        tools:text="4.0" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/star" android:contentDescription="@null" />
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                            <ImageView
+                                android:id="@+id/ivOverallStar5"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/star"
+                                android:alpha="0.25"
+                                android:contentDescription="@null"
+                                android:layout_marginStart="2dp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvRatingCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/poppins"
+                            android:textColor="#8A8A8A"
+                            android:textSize="13sp"
+                            tools:text="1034 Ratings" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 5 stars bar -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="10dp">
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <FrameLayout android:layout_width="0dp" android:layout_height="6dp" android:layout_weight="1" android:layout_marginStart="10dp" android:background="#EEEEEE">
+                        <View android:id="@+id/bar5" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#1A1A1A" tools:layout_width="160dp" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- 4 stars bar -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="10dp">
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <FrameLayout android:layout_width="0dp" android:layout_height="6dp" android:layout_weight="1" android:layout_marginStart="10dp" android:background="#EEEEEE">
+                        <View android:id="@+id/bar4" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#1A1A1A" tools:layout_width="120dp" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- 3 stars bar -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="10dp">
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <FrameLayout android:layout_width="0dp" android:layout_height="6dp" android:layout_weight="1" android:layout_marginStart="10dp" android:background="#EEEEEE">
+                        <View android:id="@+id/bar3" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#1A1A1A" tools:layout_width="60dp" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- 2 stars bar -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="10dp">
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <FrameLayout android:layout_width="0dp" android:layout_height="6dp" android:layout_weight="1" android:layout_marginStart="10dp" android:background="#EEEEEE">
+                        <View android:id="@+id/bar2" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#1A1A1A" tools:layout_width="30dp" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- 1 star bar -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:contentDescription="@null" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/star" android:alpha="0.25" android:contentDescription="@null" android:layout_marginStart="2dp" />
+                    <FrameLayout android:layout_width="0dp" android:layout_height="6dp" android:layout_weight="1" android:layout_marginStart="10dp" android:background="#EEEEEE">
+                        <View android:id="@+id/bar1" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#1A1A1A" tools:layout_width="12dp" />
+                    </FrameLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#F0F0F0" />
+
+            <!-- Filter Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    android:id="@+id/tvReviewCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins"
+                    android:textColor="#1A1A1A"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="45 Reviews" />
+
+                <LinearLayout
+                    android:id="@+id/btnSortFilter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="4dp">
+
+                    <TextView
+                        android:id="@+id/tvSortLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
+                        android:text="@string/reviews_most_relevant"
+                        android:textColor="#8A8A8A"
+                        android:textSize="13sp" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="#8A8A8A" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#F0F0F0" />
+
+            <!-- Review list -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvReviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                tools:itemCount="4"
+                tools:listitem="@layout/viewholder_review_item" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

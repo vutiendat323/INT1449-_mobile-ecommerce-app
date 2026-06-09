@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Transition
+        app:constraintSetEnd="@+id/history"
+        app:constraintSetStart="@+id/myOrder"
+        app:duration="300">
+        <OnClick
+            app:clickAction="transitionToEnd"
+            app:targetId="@+id/tabHistory" />
+    </Transition>
+
+    <Transition
+        app:constraintSetEnd="@+id/myOrder"
+        app:constraintSetStart="@+id/history"
+        app:duration="300">
+        <OnClick
+            app:clickAction="transitionToStart"
+            app:targetId="@+id/tabMyOrder" />
+    </Transition>
+
+    <ConstraintSet android:id="@+id/myOrder">
+        <Constraint
+            android:id="@+id/tabIndicator"
+            android:layout_width="80dp"
+            android:layout_height="2.5dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/tabMyOrder"
+            app:layout_constraintStart_toStartOf="@+id/tabMyOrder" />
+    </ConstraintSet>
+
+    <ConstraintSet android:id="@+id/history">
+        <Constraint
+            android:id="@+id/tabIndicator"
+            android:layout_width="80dp"
+            android:layout_height="2.5dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/tabHistory"
+            app:layout_constraintStart_toStartOf="@+id/tabHistory" />
+    </ConstraintSet>
+
+</MotionScene>
