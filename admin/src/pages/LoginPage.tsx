@@ -30,6 +30,13 @@ export default function LoginPage() {
       localStorage.setItem("access_token", data.access_token);
       localStorage.setItem("refresh_token", data.refresh_token);
       const profile = await authApi.getMe();
+      if (!profile.is_admin) {
+        // Backend issues tokens to any active user; the panel is staff-only,
+        // so reject non-admins here (the API routes also enforce require_admin).
+        useAuthStore.getState().logout();
+        setError("Tài khoản này không có quyền truy cập trang quản trị.");
+        return;
+      }
       setAuth(data.access_token, data.refresh_token, profile);
       navigate("/", { replace: true });
     } catch (err: unknown) {

@@ -8,7 +8,7 @@
     android:background="@color/white"
     tools:context=".Fragment.Shop.ShippingAddressFragment">
 
-    <!-- ── Top bar (matches EditProfile / Language / ChangePassword style) ── -->
+    <!-- ── Top bar ── -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
@@ -68,9 +68,9 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingHorizontal="20dp"
-        android:paddingTop="18dp"
+        android:paddingTop="20dp"
         android:paddingBottom="24dp"
-        app:layout_constraintBottom_toTopOf="@id/btnSave"
+        app:layout_constraintBottom_toTopOf="@id/btnApply"
         app:layout_constraintTop_toBottomOf="@id/dividerTopBar">
 
         <LinearLayout
@@ -78,254 +78,72 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- ── Saved addresses section (hidden when empty) ── -->
-            <LinearLayout
-                android:id="@+id/savedAddressesSection"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/poppins"
-                        android:text="@string/addr_saved"
-                        android:textColor="#1A1A1A"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <ImageButton
-                        android:id="@+id/btnAddNewAddress"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:background="@drawable/bg_circle_violet"
-                        android:contentDescription="Add new address"
-                        android:padding="6dp"
-                        android:scaleType="centerInside"
-                        android:src="@drawable/ic_add_square"
-                        android:visibility="gone"
-                        app:tint="@color/white" />
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvSavedAddresses"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:clipToPadding="false"
-                    android:overScrollMode="never"
-                    tools:itemCount="2"
-                    tools:listitem="@layout/viewholder_address_card" />
-
-                <!-- Divider before form -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="4dp"
-                    android:background="#F0F0F0" />
-
-            </LinearLayout>
-
-            <!-- ── New address form ── -->
+            <!-- Section header -->
             <TextView
-                android:id="@+id/tvNewAddress"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginBottom="14dp"
                 android:fontFamily="@font/poppins"
-                android:text="@string/addr_new"
+                android:text="@string/addr_saved_short"
                 android:textColor="#1A1A1A"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- Country -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/poppins"
-                android:text="@string/addr_country"
-                android:textColor="#1A1A1A"
-                android:textSize="13sp" />
-
-            <LinearLayout
-                android:id="@+id/rowCountry"
+            <!-- Saved address cards -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSavedAddresses"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_field_rounded_gray"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="16dp">
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                tools:itemCount="3"
+                tools:listitem="@layout/viewholder_address_select" />
 
-                <TextView
-                    android:id="@+id/tvCountry"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppins"
-                    android:text="@string/addr_choose_country"
-                    android:textColor="#1A1A1A"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:background="@drawable/bg_circle_violet"
-                    android:padding="4dp"
-                    android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/white" />
-            </LinearLayout>
-
-            <!-- Address (street) -->
+            <!-- Empty state -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:fontFamily="@font/poppins"
-                android:text="@string/addr_address"
-                android:textColor="#1A1A1A"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etAddress"
+                android:id="@+id/tvEmpty"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_field_rounded_gray"
-                android:fontFamily="@font/poppins"
-                android:hint="@string/addr_hint_required"
-                android:inputType="textPostalAddress"
-                android:paddingHorizontal="16dp"
-                android:textColor="#1A1A1A"
-                android:textColorHint="#B0B0B5"
-                android:textSize="15sp" />
-
-            <!-- Town / City -->
-            <TextView
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginVertical="12dp"
                 android:fontFamily="@font/poppins"
-                android:text="@string/addr_city"
-                android:textColor="#1A1A1A"
-                android:textSize="13sp" />
+                android:gravity="center"
+                android:text="@string/addr_empty"
+                android:textColor="#9A9A9E"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:visibility="gone" />
 
-            <EditText
-                android:id="@+id/etCity"
+            <!-- + Add New Address (outlined) -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAddNew"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_field_rounded_gray"
+                android:layout_height="54dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_btn_outline_grey"
+                android:elevation="0dp"
                 android:fontFamily="@font/poppins"
-                android:hint="@string/addr_hint_required"
-                android:inputType="text"
-                android:paddingHorizontal="16dp"
+                android:stateListAnimator="@null"
+                android:text="@string/addr_add_new_plus"
+                android:textAllCaps="false"
                 android:textColor="#1A1A1A"
-                android:textColorHint="#B0B0B5"
-                android:textSize="15sp" />
-
-            <!-- Postcode -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:fontFamily="@font/poppins"
-                android:text="@string/addr_postcode"
-                android:textColor="#1A1A1A"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etPostcode"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_field_rounded_gray"
-                android:fontFamily="@font/poppins"
-                android:hint="@string/addr_hint_required"
-                android:inputType="textPostalAddress"
-                android:paddingHorizontal="16dp"
-                android:textColor="#1A1A1A"
-                android:textColorHint="#B0B0B5"
-                android:textSize="15sp" />
-
-            <!-- Phone Number -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:fontFamily="@font/poppins"
-                android:text="@string/addr_phone"
-                android:textColor="#1A1A1A"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etPhone"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_field_rounded_gray"
-                android:fontFamily="@font/poppins"
-                android:hint="@string/addr_hint_required"
-                android:inputType="phone"
-                android:paddingHorizontal="16dp"
-                android:textColor="#1A1A1A"
-                android:textColorHint="#B0B0B5"
-                android:textSize="15sp" />
-
-            <!-- Make this as a default address -->
-            <LinearLayout
-                android:id="@+id/cbDefault"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="4dp">
-
-                <ImageView
-                    android:id="@+id/ivDefaultCheck"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@drawable/ic_check_square_unchecked" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:fontFamily="@font/poppins"
-                    android:text="@string/addr_make_default"
-                    android:textColor="#1A1A1A"
-                    android:textSize="14sp" />
-            </LinearLayout>
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- ── Sticky Apply button ── -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnSave"
+        android:id="@+id/btnApply"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="20dp"
         android:background="@drawable/bg_btn_purple_pill"
+        android:elevation="0dp"
         android:fontFamily="@font/poppins"
-        android:text="@string/ep_save_changes"
+        android:stateListAnimator="@null"
+        android:text="@string/addr_apply_select"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="16sp"

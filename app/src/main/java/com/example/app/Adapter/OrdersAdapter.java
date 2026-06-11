@@ -180,8 +180,8 @@ public class OrdersAdapter extends ListAdapter<Order, OrdersAdapter.ViewHolder> 
             case Confirmed: return "Packed";
             case Shipped:   return "In Transit";
             case Delivered: return "Completed";
-            case Canceled:  return "Cancelled";
-            default:        return "Returned";
+            case Cancelled: return "Cancelled";
+            default:        return "Placed";
         }
     }
 

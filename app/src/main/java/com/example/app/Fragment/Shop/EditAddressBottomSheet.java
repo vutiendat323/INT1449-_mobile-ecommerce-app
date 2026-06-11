@@ -25,6 +25,7 @@ public class EditAddressBottomSheet extends BottomSheetDialogFragment {
     }
 
     private static final String ARG_ADDRESS = "address";
+    private static final String ARG_IS_ADD = "is_add";
 
     private BottomSheetEditAddressBinding binding;
     private OnAddressEditedListener listener;
@@ -35,9 +36,14 @@ public class EditAddressBottomSheet extends BottomSheetDialogFragment {
     private boolean defaultChecked = false;
 
     public static EditAddressBottomSheet newInstance(Address address) {
+        return newInstance(address, false);
+    }
+
+    public static EditAddressBottomSheet newInstance(Address address, boolean isAdd) {
         EditAddressBottomSheet sheet = new EditAddressBottomSheet();
         Bundle args = new Bundle();
         args.putParcelable(ARG_ADDRESS, address);
+        args.putBoolean(ARG_IS_ADD, isAdd);
         sheet.setArguments(args);
         return sheet;
     }
@@ -66,10 +72,19 @@ public class EditAddressBottomSheet extends BottomSheetDialogFragment {
                 ? getArguments().getParcelable(ARG_ADDRESS)
                 : null;
 
+        boolean isAdd = getArguments() != null && getArguments().getBoolean(ARG_IS_ADD, false);
+        binding.tvSheetTitle.setText(isAdd
+                ? com.example.app.R.string.addr_new
+                : com.example.app.R.string.addr_edit_title);
+        binding.btnApply.setText(isAdd
+                ? com.example.app.R.string.addr_add_save
+                : com.example.app.R.string.addr_apply);
+
         selectedCountry = originalAddress != null ? nvl(originalAddress.getCountry()) : "";
 
         if (originalAddress != null) {
-            binding.tvCountry.setText(selectedCountry.isEmpty() ? "Chọn tỉnh / thành phố" : selectedCountry);
+            binding.tvCountry.setText(selectedCountry.isEmpty()
+                    ? getString(com.example.app.R.string.addr_choose_country) : selectedCountry);
             binding.etAddress.setText(nvl(originalAddress.getStreet()));
             binding.etCity.setText(nvl(originalAddress.getCity()));
             binding.etPostcode.setText(nvl(originalAddress.getPostcode()));
@@ -99,7 +114,8 @@ public class EditAddressBottomSheet extends BottomSheetDialogFragment {
     public void setCountry(String country) {
         selectedCountry = country;
         if (binding != null) {
-            binding.tvCountry.setText(country.isEmpty() ? "Chọn tỉnh / thành phố" : country);
+            binding.tvCountry.setText(country.isEmpty()
+                    ? getString(com.example.app.R.string.addr_choose_country) : country);
         }
     }
 

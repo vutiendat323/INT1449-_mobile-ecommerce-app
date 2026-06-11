@@ -10,7 +10,7 @@ public class ProductListItemResponse {
     private String seller;
     private double price;
     @SerializedName("old_price")
-    private double oldPrice;
+    private Double oldPrice; // nullable: null/absent ⇒ no discount
     private double rating;
     @SerializedName("review_count")
     private int reviewCount;
@@ -30,7 +30,7 @@ public class ProductListItemResponse {
     public String getTitle() { return title; }
     public String getSeller() { return seller != null ? seller : ""; }
     public double getPrice() { return price; }
-    public double getOldPrice() { return oldPrice; }
+    public Double getOldPrice() { return oldPrice; }
     public double getRating() { return rating; }
     public int getReviewCount() { return reviewCount; }
     public boolean isAvailable() { return isAvailable; }

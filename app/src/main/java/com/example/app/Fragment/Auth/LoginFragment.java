@@ -120,6 +120,8 @@ public class LoginFragment extends Fragment {
                 binding.etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
                 binding.ivPasswordToggle.setImageResource(R.drawable.ic_eye_off);
             }
+            // setInputType resets the typeface to monospace — re-apply Poppins.
+            binding.etPassword.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.poppins));
             binding.etPassword.setSelection(binding.etPassword.getText().length());
         });
     }

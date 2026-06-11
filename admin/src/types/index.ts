@@ -18,6 +18,7 @@ export interface UserProfile {
   phone: string | null;
   avatar_url: string | null;
   is_active: boolean;
+  is_admin: boolean;
 }
 
 export interface LoginRequest {
@@ -53,6 +54,7 @@ export interface ProductListItem {
   review_count: number;
   is_available: boolean;
   is_featured: boolean;
+  stock_quantity: number;
   images: ProductImage[];
 }
 
@@ -72,6 +74,7 @@ export interface ProductCreateRequest {
   category_id: number;
   rating?: number;
   review_count?: number;
+  stock_quantity?: number;
   is_available?: boolean;
   is_featured?: boolean;
   image_urls?: string[];
@@ -122,6 +125,8 @@ export interface AdminOrder {
   id: number;
   order_number: string;
   status: OrderStatus;
+  payment_method: string;
+  payment_status: string;
   total_price: number;
   shipping_address: Record<string, unknown>;
   created_at: string;

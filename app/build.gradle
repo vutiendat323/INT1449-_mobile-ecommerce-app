@@ -21,9 +21,15 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Android emulator loopback to a local backend (cleartext, dev only).
+            buildConfigField "String", "API_BASE_URL", "\"http://10.0.2.2:8000/api/v1/\""
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // TODO: point this at the production HTTPS backend before publishing.
+            buildConfigField "String", "API_BASE_URL", "\"https://api.example.com/api/v1/\""
         }
     }
     compileOptions {

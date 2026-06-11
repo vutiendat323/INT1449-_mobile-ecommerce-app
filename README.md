@@ -10,6 +10,18 @@ Kutuku là một hệ thống thương mại điện tử hoàn chỉnh gồm **
 
 ---
 
+## 🎬 Demo
+
+▶️ **[Xem video demo ứng dụng (demo101.mp4)](project227-main/demo101.mp4)** — bấm để tải/mở video record toàn bộ luồng app (đăng nhập, mua sắm, giỏ hàng, đặt hàng, địa chỉ, hồ sơ…).
+
+> 💡 Muốn video **phát trực tiếp ngay trong README** trên GitHub? Mở GitHub → trang repo → **Edit** `README.md` (hoặc tạo 1 Issue), **kéo-thả** file `project227-main/demo101.mp4` vào ô soạn thảo. GitHub sẽ tải lên và sinh link dạng `https://github.com/user-attachments/assets/...` — dán link đó vào đây để có trình phát nhúng:
+>
+> ```markdown
+> https://github.com/user-attachments/assets/<id-sau-khi-upload>
+> ```
+
+---
+
 ## Mục lục
 
 1. [Tổng quan & Kiến trúc](#1-tổng-quan--kiến-trúc)
@@ -20,7 +32,8 @@ Kutuku là một hệ thống thương mại điện tử hoàn chỉnh gồm **
    - [Mobile App (Gradle / Emulator)](#33-mobile-app-android)
 4. [Cấu hình môi trường (.env)](#4-cấu-hình-môi-trường-env)
 5. [Bảo mật & Checklist trước khi push GitHub](#5-bảo-mật--checklist-trước-khi-push-github)
-6. [Hạn chế đã biết](#6-hạn-chế-đã-biết)
+6. [Push lên GitHub](#6-push-lên-github)
+7. [Hạn chế đã biết](#7-hạn-chế-đã-biết)
 
 ---
 
@@ -63,9 +76,9 @@ categories ──── products
 ## 2. Tính năng E-Commerce
 
 - **Giỏ hàng:** thêm/sửa/xóa, unique theo `(user, product, size, color)`, cap số lượng `1..99`.
-- **Đặt hàng (checkout):** atomic transaction — khóa `SELECT ... FOR UPDATE` trên cart + product chống oversell & double-order; **total tính phía server từ giá DB** (không tin client); `unit_price` snapshot tại thời điểm đặt; xóa cart trong cùng transaction.
-- **Vòng đời đơn:** `Ordered → Confirmed → Shipped → Delivered` (+ `Cancelled` từ Ordered/Confirmed). Hủy đơn hoàn lại tồn kho.
-- **Sản phẩm:** danh mục, featured, new-arrivals, popular (theo order volume), full-text search + filter (giá/size/màu) + sort + phân trang.
+- **Đặt hàng (checkout):** atomic transaction — khóa `SELECT ... FOR UPDATE` trên cart + product chống oversell & double-order; **total tính phía server từ giá DB** = `subtotal + phí ship + thuế` (tính bằng `Decimal`, làm tròn 2 chữ số), khớp đúng công thức hiển thị ở client; `unit_price` snapshot tại thời điểm đặt; xóa cart trong cùng transaction.
+- **Vòng đời đơn:** `Ordered → Confirmed → Shipped → Delivered` (+ `Cancelled` từ Ordered/Confirmed) — enum đồng bộ giữa app · backend · admin; admin chỉ hiện được các bước chuyển hợp lệ. Hủy đơn hoàn lại tồn kho.
+- **Sản phẩm:** danh mục, featured, new-arrivals, popular (theo order volume), tìm kiếm substring (case-insensitive) + filter (giá/size/màu) + sort + phân trang.
 - **Yêu thích, Đánh giá (review/rating), Thông báo** (order lifecycle + promo), Quản lý địa chỉ.
 - **Auth:** JWT (access + refresh), bcrypt, forgot/reset password qua OTP email, chống dò tài khoản.
 - **Admin:** dashboard doanh thu/biểu đồ, CRUD sản phẩm (kèm ảnh Cloudinary), danh mục, quản lý đơn (đổi trạng thái), khách hàng, đánh giá.
@@ -135,7 +148,10 @@ npm run lint         # ESLint
 ### 3.3 Mobile App (Android)
 
 - `applicationId`: `com.example.app` · `minSdk 24` · `targetSdk 36` · Launcher: `.UI.Activity.AuthActivity`
-- API base: **`http://10.0.2.2:8000/api/v1/`** (`10.0.2.2` = `localhost` của máy host nhìn từ emulator). Sửa trong `app/src/main/java/.../Data/Remote/Api/APIClient.java` nếu chạy trên thiết bị thật.
+- API base **theo build type** (`BuildConfig.API_BASE_URL`, khai báo trong `app/build.gradle`):
+  - `debug` → **`http://10.0.2.2:8000/api/v1/`** (`10.0.2.2` = `localhost` máy host nhìn từ emulator).
+  - `release` → HTTPS production (đang là placeholder `https://api.example.com/...` — **đổi trước khi publish**).
+  - Chạy trên thiết bị thật ở chế độ debug: sửa `buildConfigField "API_BASE_URL"` (debug) trong `app/build.gradle` thành IP LAN của máy chạy backend.
 
 ```bash
 # Build & cài lên thiết bị/emulator đang kết nối:
@@ -197,7 +213,7 @@ Mobile cần `app/google-services.json` (Firebase) — file này **không commit
 
 ## 5. Bảo mật & Checklist trước khi push GitHub
 
-> ⚠️ **Bắt buộc đọc trước khi `git init` và push.** Repo này chứa credential thật trong working directory.
+> ⚠️ **Bắt buộc đọc trước khi push.** Working directory có chứa credential thật (`.env`, `google-services.json`) — đã được gitignore, nhưng hãy xác minh lại.
 
 ### Đã được bảo vệ ✅
 - `backend/.env` đã nằm trong `backend/.gitignore` (`.env`, `.env.*`, giữ lại `!.env.example`).
@@ -210,7 +226,7 @@ Mobile cần `app/google-services.json` (Firebase) — file này **không commit
    - **Gmail App Password** (`SMTP_PASSWORD`) → thu hồi tại https://myaccount.google.com/apppasswords và tạo mới.
    - **Cloudinary API Secret** → regenerate tại https://cloudinary.com/console.
 3. **Đổi mật khẩu MySQL dev** (`root` / `kutuku123` trong `docker-compose.yml`) trước khi dùng thật; production nên đưa vào biến môi trường/secret manager.
-4. Sau khi `git init`, chạy `git status` và xác nhận **không** thấy: `backend/.env`, `app/google-services.json`, `local.properties`, `*/build/`, `node_modules/`, `dist/`, `.venv/`.
+4. Trước khi commit, chạy `git status` và xác nhận **không** thấy: `backend/.env`, `app/google-services.json`, `local.properties`, `*/build/`, `node_modules/`, `dist/`, `.venv/`.
 
 ### Lệnh kiểm tra nhanh trước khi commit
 
@@ -224,16 +240,69 @@ git ls-files | xargs grep -nEi "api_secret|smtp_password|AIza|secret_key=" 2>/de
 
 ---
 
-## 6. Hạn chế đã biết
+## 6. Push lên GitHub
+
+Repo **đã được khởi tạo sẵn** và trỏ tới remote `origin`:
+`https://github.com/vutiendat323/INT1449-_mobile-ecommerce-app.git` (branch `main`).
+
+### Bước 0 — Kiểm tra an toàn (BẮT BUỘC, xem [mục 5](#5-bảo-mật--checklist-trước-khi-push-github))
+
+```bash
+# 3 file này PHẢI in ra tên (tức đang được ignore):
+git check-ignore backend/.env app/google-services.json local.properties
+
+# Không được lọt secret vào các file sắp commit (lý tưởng: không in ra gì):
+git ls-files | xargs grep -nEi "api_secret|smtp_password|AIza|secret_key=" 2>/dev/null
+```
+
+### Bước 1 — Commit toàn bộ thay đổi
+
+```bash
+cd /đường-dẫn/tới/mobile          # thư mục gốc repo
+git add -A
+git status                         # rà lại: KHÔNG có backend/.env, google-services.json, build/, node_modules/, .venv/, dist/
+git commit -m "Fix commerce logic (order total, search, addresses, auth), swipe-to-delete, session restore; update README + demo"
+```
+
+### Bước 2 — Đẩy lên GitHub
+
+```bash
+git push origin main
+```
+
+- Nếu GitHub hỏi đăng nhập: dùng **Personal Access Token** (Settings → Developer settings → Tokens) làm mật khẩu, hoặc cài [GitHub CLI](https://cli.github.com/) rồi `gh auth login`.
+- Nếu remote đã có commit khác (push bị từ chối non-fast-forward): `git pull --rebase origin main` rồi `git push` lại.
+
+### Lưu ý về video demo (39 MB)
+
+`project227-main/demo101.mp4` ~39 MB — **dưới giới hạn 100 MB** của GitHub nên commit thẳng vẫn được (đã nằm trong các bước trên). Hai lựa chọn tốt hơn nếu muốn repo nhẹ:
+
+```bash
+# Cách A — Git LFS (khuyến nghị cho file media lớn):
+git lfs install
+git lfs track "*.mp4"
+git add .gitattributes project227-main/demo101.mp4
+git commit -m "Track demo video via Git LFS" && git push origin main
+
+# Cách B — không commit video, đẩy lên GitHub Release rồi link trong README:
+#   GitHub repo → Releases → Draft a new release → kéo demo101.mp4 vào Assets.
+```
+
+> Sau khi push, vào trang repo → **Edit README** → kéo-thả `demo101.mp4` để lấy link `user-attachments` cho video **phát nhúng** (xem [mục Demo](#-demo)).
+
+---
+
+## 7. Hạn chế đã biết
 
 | Mức | Vấn đề |
 |---|---|
 | 🟠 | Chỉ hỗ trợ **COD** — chưa tích hợp cổng thanh toán (VNPay/Momo/Stripe). |
-| 🟠 | Phí ship & thuế hiện tính ở **client** (Android) — chưa đưa vào `Order.total_price` phía server (giá hiển thị có thể lệch giá ghi nhận). |
-| 🟡 | Chưa có **test coverage** (unit/integration) cho cả 3 thành phần. |
+| 🟡 | Tìm kiếm dùng `ILIKE` (substring, case-insensitive) — đủ cho quy mô hiện tại; cần FULLTEXT/Elasticsearch/Meilisearch nếu dữ liệu rất lớn. |
 | 🟡 | JWT refresh token chưa có cơ chế thu hồi (denylist/jti). |
-| 🟡 | Tìm kiếm dựa trên MySQL FULLTEXT — cần Elasticsearch/Meilisearch nếu dữ liệu rất lớn. |
-| ⚪ | CORS để `*` ở dev — nên giới hạn origin cụ thể khi production. |
+| 🟡 | Test coverage mới có **unit test phía Android** (Status enum, PriceUtils); backend/admin chưa có test tự động. |
+| ⚪ | CORS để `*` ở dev — nên giới hạn origin cụ thể (`CORS_ORIGINS`) khi production. |
+
+> ✔️ **Đã xử lý ở bản này:** phí ship + thuế nay tính **phía server** và đưa vào `Order.total_price` (khớp giá hiển thị ↔ giá ghi nhận); enum trạng thái đơn đồng bộ 3 tầng; admin login bắt buộc `is_admin`; admin set được `stock_quantity`; bất biến "1 địa chỉ mặc định"; khôi phục phiên khi app bị OS kill (không còn màn trắng).
 
 ---
 

@@ -28,7 +28,8 @@ public class FavoriteRepository {
 
     public void loadFavorites() {
         products.setValue(new NetworkResult.Loading<>());
-        api.getFavorites().enqueue(new Callback<List<ProductListItemResponse>>() {
+        // Generous page so the saved list isn't capped at the default 20 (backend caps 100).
+        api.getFavorites(1, 100).enqueue(new Callback<List<ProductListItemResponse>>() {
             @Override
             public void onResponse(Call<List<ProductListItemResponse>> call, Response<List<ProductListItemResponse>> response) {
                 if (response.isSuccessful() && response.body() != null) {

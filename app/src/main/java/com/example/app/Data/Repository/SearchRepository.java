@@ -30,6 +30,9 @@ import retrofit2.Response;
 public class SearchRepository {
     private static final String PREFS_NAME = "search_history";
     private static final String KEY_HISTORY = "history";
+    // Single-page result size (backend caps at 100). Avoids truncating at the
+    // default 20 while the results grid lives inside a NestedScrollView.
+    private static final int SEARCH_PAGE_SIZE = 100;
 
     private final SearchApi api;
     private final Context context;
@@ -58,7 +61,9 @@ public class SearchRepository {
         results.setValue(new NetworkResult.Loading<>());
         Float min = minPrice > 0 ? minPrice : null;
         Float max = maxPrice < 99999 ? maxPrice : null;
-        api.search(query, mapSort(sort), min, max).enqueue(new Callback<SearchResultResponse>() {
+        // Request a generous page so results aren't silently truncated at the
+        // default 20 (backend caps limit at 100). page=1.
+        api.search(query, mapSort(sort), min, max, 1, SEARCH_PAGE_SIZE).enqueue(new Callback<SearchResultResponse>() {
             @Override
             public void onResponse(Call<SearchResultResponse> call, Response<SearchResultResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {

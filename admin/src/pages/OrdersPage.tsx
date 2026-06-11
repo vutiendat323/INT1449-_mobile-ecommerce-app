@@ -31,6 +31,16 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   Cancelled: "Đã huỷ",
 };
 
+// Mirrors the backend VALID_TRANSITIONS so the dropdown only offers legal moves
+// (the backend still enforces this; this is purely for UX).
+const VALID_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
+  Ordered: ["Confirmed", "Cancelled"],
+  Confirmed: ["Shipped", "Cancelled"],
+  Shipped: ["Delivered"],
+  Delivered: [],
+  Cancelled: [],
+};
+
 export default function OrdersPage() {
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -86,7 +96,7 @@ export default function OrdersPage() {
         o.items.length,
         (o.total_price ?? 0).toFixed(2),
         STATUS_LABELS[o.status as OrderStatus] ?? o.status,
-        (o as AdminOrder & { payment_method?: string }).payment_method ?? "COD",
+        o.payment_method ?? "COD",
       ]),
     ];
     const csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
@@ -320,7 +330,9 @@ export default function OrdersPage() {
                         size="sm"
                         onClick={() => {
                           setStatusTarget(order);
-                          setNewStatus(order.status as OrderStatus);
+                          // Default to the first legal next state, if any.
+                          const next = VALID_TRANSITIONS[order.status as OrderStatus];
+                          setNewStatus(next.length ? next[0] : (order.status as OrderStatus));
                         }}
                         className="text-xs"
                       >
@@ -375,6 +387,7 @@ export default function OrdersPage() {
             <Button
               onClick={() => statusTarget && statusMutation.mutate({ id: statusTarget.id, status: newStatus })}
               loading={statusMutation.isPending}
+              disabled={!statusTarget || VALID_TRANSITIONS[statusTarget.status].length === 0}
             >
               Xác nhận
             </Button>
@@ -392,12 +405,21 @@ export default function OrdersPage() {
             <span className="text-text-secondary">Hiện tại:</span>
             {statusTarget && <StatusBadge status={statusTarget.status} />}
           </div>
-          <Select
-            label="Trạng thái mới"
-            value={newStatus}
-            onChange={(e) => setNewStatus(e.target.value as OrderStatus)}
-            options={STATUS_OPTIONS.map((s) => ({ value: s, label: STATUS_LABELS[s] }))}
-          />
+          {statusTarget && VALID_TRANSITIONS[statusTarget.status].length > 0 ? (
+            <Select
+              label="Trạng thái mới"
+              value={newStatus}
+              onChange={(e) => setNewStatus(e.target.value as OrderStatus)}
+              options={VALID_TRANSITIONS[statusTarget.status].map((s) => ({
+                value: s,
+                label: STATUS_LABELS[s],
+              }))}
+            />
+          ) : (
+            <p className="text-sm text-text-secondary">
+              Đơn hàng ở trạng thái cuối — không thể chuyển tiếp.
+            </p>
+          )}
         </div>
       </Modal>
     </>

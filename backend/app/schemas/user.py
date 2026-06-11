@@ -15,6 +15,7 @@ class UserProfile(BaseModel):
     phone: Optional[str] = None
     avatar_url: Optional[str] = None
     is_active: bool
+    is_admin: bool = False
     created_at: datetime
     updated_at: Optional[datetime] = None
 

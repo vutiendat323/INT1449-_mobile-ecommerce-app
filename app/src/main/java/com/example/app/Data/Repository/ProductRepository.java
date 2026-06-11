@@ -45,7 +45,8 @@ public class ProductRepository {
         Product p = new Product(r.getId(), r.getTitle(),
                 r.getDescription() != null ? r.getDescription() : "",
                 null, sizes, colors, pics,
-                r.getPrice(), r.getOldPrice(), r.getReviewCount(), r.getRating(), 0);
+                r.getPrice(), r.getOldPrice() != null ? r.getOldPrice() : 0.0,
+                r.getReviewCount(), r.getRating(), 0);
         p.setSeller(r.getSeller());
         return p;
     }

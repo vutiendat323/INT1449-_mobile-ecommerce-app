@@ -36,7 +36,7 @@ public class AuthRepository {
     public void register(User user) {
         registerData.setValue(new NetworkResult.Loading<>());
         RegisterRequest req = new RegisterRequest(
-                user.getUsername(), user.getEmail(), user.getPassword(), user.getUsername()
+                user.getUsername(), user.getEmail(), user.getPassword(), user.getFullName()
         );
         authApi.createUser(req).enqueue(new Callback<TokenResponse>() {
             @Override

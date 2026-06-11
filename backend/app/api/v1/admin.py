@@ -1,8 +1,7 @@
 """Admin-only endpoints for the Kutuku Dashboard.
 
-All routes require authentication. Role-based access is prepared via the
-`require_admin` dependency stub — wire it up when the `is_admin` field is
-added to the User model.
+All routes require authentication AND admin role: the `require_admin`
+dependency enforces `current_user.is_admin`.
 """
 
 from typing import Any, Dict, List, Optional
@@ -533,6 +532,8 @@ async def admin_list_orders(
             id=o.id,
             order_number=o.order_number,
             status=o.status,
+            payment_method=o.payment_method,
+            payment_status=o.payment_status,
             total_price=float(o.total_price),
             shipping_address=o.shipping_address,
             created_at=o.created_at,
@@ -715,6 +716,8 @@ async def admin_get_user(
             id=o.id,
             order_number=o.order_number,
             status=o.status,
+            payment_method=o.payment_method,
+            payment_status=o.payment_status,
             total_price=float(o.total_price),
             shipping_address=o.shipping_address,
             created_at=o.created_at,

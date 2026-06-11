@@ -50,6 +50,7 @@ const EMPTY_FORM: ProductCreateRequest = {
   category_id: 0,
   rating: 0,
   review_count: 0,
+  stock_quantity: 0,
   is_available: true,
   is_featured: false,
   image_urls: [],
@@ -89,6 +90,7 @@ export default function ProductFormPage({ open, onClose, product }: Props) {
         category_id: product.category_id,
         rating: product.rating,
         review_count: product.review_count,
+        stock_quantity: product.stock_quantity,
         is_available: product.is_available,
         is_featured: product.is_featured,
         image_urls: product.images.map((i) => i.url),
@@ -124,6 +126,7 @@ export default function ProductFormPage({ open, onClose, product }: Props) {
     const e: typeof errors = {};
     if (!form.title.trim()) e.title = "Tiêu đề không được để trống";
     if (form.price <= 0) e.price = "Giá phải lớn hơn 0";
+    if ((form.stock_quantity ?? 0) < 0) e.stock_quantity = "Tồn kho không hợp lệ";
     if (!form.category_id) e.category_id = "Chọn danh mục";
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -244,6 +247,19 @@ export default function ProductFormPage({ open, onClose, product }: Props) {
               }))
             }
             placeholder="0"
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <Input
+            label="Tồn kho *"
+            type="number"
+            value={form.stock_quantity ?? 0}
+            onChange={(e) =>
+              setForm((f) => ({ ...f, stock_quantity: Number(e.target.value) }))
+            }
+            placeholder="0"
+            error={errors.stock_quantity}
           />
         </div>
 

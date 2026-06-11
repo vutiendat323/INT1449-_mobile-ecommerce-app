@@ -23,6 +23,8 @@ public class AddressRepository {
     private final MutableLiveData<NetworkResult<Address>> currentAddressData = new MutableLiveData<>();
     private final MutableLiveData<NetworkResult<List<Address>>> addressListData = new MutableLiveData<>();
     private final MutableLiveData<NetworkResult<Boolean>> deleteData = new MutableLiveData<>();
+    private final MutableLiveData<NetworkResult<Address>> setDefaultData = new MutableLiveData<>();
+    private final MutableLiveData<NetworkResult<Address>> updateData = new MutableLiveData<>();
 
     public AddressRepository() {
         accountApi = APIClient.getClient().create(AccountApi.class);
@@ -108,6 +110,25 @@ public class AddressRepository {
         });
     }
 
+    public void setDefaultAddress(int id) {
+        setDefaultData.setValue(new NetworkResult.Loading<>());
+        accountApi.setDefaultAddress(id).enqueue(new Callback<AddressResponse>() {
+            @Override
+            public void onResponse(Call<AddressResponse> call, Response<AddressResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    setDefaultData.postValue(new NetworkResult.Success<>(toAddress(response.body())));
+                } else {
+                    setDefaultData.postValue(new NetworkResult.Error<>(ApiErrorParser.fromResponse(response), null));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<AddressResponse> call, Throwable t) {
+                setDefaultData.postValue(new NetworkResult.Error<>(ApiErrorParser.fromThrowable(t), null));
+            }
+        });
+    }
+
     public void deleteAddress(int id) {
         deleteData.setValue(new NetworkResult.Loading<>());
         accountApi.deleteAddress(id).enqueue(new Callback<Void>() {
@@ -127,8 +148,32 @@ public class AddressRepository {
         });
     }
 
+    public void updateAddress(Address address) {
+        updateData.setValue(new NetworkResult.Loading<>());
+        accountApi.updateAddress(address.getId(), fromAddress(address)).enqueue(new Callback<AddressResponse>() {
+            @Override
+            public void onResponse(Call<AddressResponse> call, Response<AddressResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    updateData.postValue(new NetworkResult.Success<>(toAddress(response.body())));
+                } else {
+                    updateData.postValue(new NetworkResult.Error<>(ApiErrorParser.fromResponse(response), null));
+                }
+            }
+            @Override
+            public void onFailure(Call<AddressResponse> call, Throwable t) {
+                updateData.postValue(new NetworkResult.Error<>(ApiErrorParser.fromThrowable(t), null));
+            }
+        });
+    }
+
+    public void clearSetDefault() { setDefaultData.setValue(null); }
+    public void clearDeleteData() { deleteData.setValue(null); }
+    public void clearUpdateData() { updateData.setValue(null); }
+
     public LiveData<NetworkResult<Address>> getAddressData() { return addressData; }
     public LiveData<NetworkResult<Address>> getCurrentAddressData() { return currentAddressData; }
     public LiveData<NetworkResult<List<Address>>> getAddressListData() { return addressListData; }
     public LiveData<NetworkResult<Boolean>> getDeleteData() { return deleteData; }
+    public LiveData<NetworkResult<Address>> getSetDefaultData() { return setDefaultData; }
+    public LiveData<NetworkResult<Address>> getUpdateData() { return updateData; }
 }

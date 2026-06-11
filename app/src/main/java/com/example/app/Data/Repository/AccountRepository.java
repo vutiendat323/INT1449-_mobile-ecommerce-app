@@ -1,6 +1,8 @@
 package com.example.app.Data.Repository;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 
 import androidx.annotation.NonNull;
@@ -19,6 +21,7 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.util.concurrent.TimeUnit;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -123,11 +126,12 @@ public class AccountRepository {
                                     CloudinarySignatureResponse sig,
                                     String fullName, String phone) {
         try {
-            byte[] bytes = readBytes(context, imageUri);
-            String mime = context.getContentResolver().getType(imageUri);
-            if (mime == null) mime = "image/jpeg";
+            // Downscale + JPEG-compress the avatar so the upload is small (a few
+            // tens of KB) — full-resolution photos over the emulator/mobile network
+            // routinely exceed the default 10s socket timeout ("timeout" error).
+            byte[] bytes = compressAvatar(context, imageUri);
 
-            RequestBody filePart = RequestBody.create(bytes, MediaType.parse(mime));
+            RequestBody filePart = RequestBody.create(bytes, MediaType.parse("image/jpeg"));
             MultipartBody body = new MultipartBody.Builder()
                     .setType(MultipartBody.FORM)
                     .addFormDataPart("file", "avatar.jpg", filePart)
@@ -139,7 +143,14 @@ public class AccountRepository {
                     .addFormDataPart("eager_async","false")
                     .build();
 
-            okhttp3.Response cloudResp = new OkHttpClient().newCall(
+            // Generous timeouts for the image upload (the shared Retrofit client's
+            // defaults are tuned for small JSON calls).
+            OkHttpClient uploadClient = new OkHttpClient.Builder()
+                    .connectTimeout(30, TimeUnit.SECONDS)
+                    .writeTimeout(60, TimeUnit.SECONDS)
+                    .readTimeout(60, TimeUnit.SECONDS)
+                    .build();
+            okhttp3.Response cloudResp = uploadClient.newCall(
                     new Request.Builder().url(sig.getUploadUrl()).post(body).build()
             ).execute();
 
@@ -153,6 +164,52 @@ public class AccountRepository {
             updateProfileData.postValue(new NetworkResult.Error<>(
                     e.getMessage() != null ? e.getMessage() : "Lỗi upload ảnh", null));
         }
+    }
+
+    /**
+     * Decode, downsample and JPEG-compress the picked image into a small avatar
+     * (max edge 512px, quality 85). Keeps uploads to a few tens of KB.
+     */
+    private byte[] compressAvatar(Context context, Uri uri) throws Exception {
+        final int MAX_EDGE = 512;
+
+        // Pass 1: read bounds only to compute a power-of-two downsample factor.
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            BitmapFactory.decodeStream(in, null, bounds);
+        }
+        int sample = 1;
+        int longest = Math.max(bounds.outWidth, bounds.outHeight);
+        while (longest / sample > MAX_EDGE * 2) sample *= 2;
+
+        // Pass 2: decode at the reduced sample size.
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inSampleSize = sample;
+        Bitmap decoded;
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            decoded = BitmapFactory.decodeStream(in, null, opts);
+        }
+        if (decoded == null) {
+            // Fall back to the raw bytes if decoding fails for any reason.
+            return readBytes(context, uri);
+        }
+
+        // Scale the longest edge down to MAX_EDGE, preserving aspect ratio.
+        int w = decoded.getWidth(), h = decoded.getHeight();
+        int longestNow = Math.max(w, h);
+        Bitmap scaled = decoded;
+        if (longestNow > MAX_EDGE) {
+            float ratio = (float) MAX_EDGE / longestNow;
+            scaled = Bitmap.createScaledBitmap(
+                    decoded, Math.round(w * ratio), Math.round(h * ratio), true);
+        }
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        scaled.compress(Bitmap.CompressFormat.JPEG, 85, out);
+        if (scaled != decoded) scaled.recycle();
+        decoded.recycle();
+        return out.toByteArray();
     }
 
     private byte[] readBytes(Context context, Uri uri) throws Exception {

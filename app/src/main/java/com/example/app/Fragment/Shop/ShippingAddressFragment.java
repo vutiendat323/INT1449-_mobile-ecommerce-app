@@ -1,22 +1,29 @@
 package com.example.app.Fragment.Shop;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.app.Adapter.AddressChipAdapter;
+import com.example.app.Adapter.AddressSelectAdapter;
 import com.example.app.Domain.Model.Address;
 import com.example.app.R;
 import com.example.app.Util.NetworkResult;
@@ -25,25 +32,40 @@ import com.example.app.databinding.FragmentShippingAddressBinding;
 
 import java.util.List;
 
+/**
+ * Shipping Address screen.
+ *
+ * Saved addresses are shown as a vertical single-select list. Tapping a card
+ * selects it (radio); long-pressing edits it. "+ Add New Address" and editing both
+ * open {@link EditAddressBottomSheet}. The sticky "Apply" button commits the selected
+ * address as the account default and returns.
+ */
 public class ShippingAddressFragment extends Fragment {
 
     private FragmentShippingAddressBinding binding;
     private AddressViewModel viewModel;
-    private AddressChipAdapter chipAdapter;
-    private String selectedCountry = "";
-    private boolean defaultChecked = false;
+    private AddressSelectAdapter adapter;
+
+    // Held while the user is in CountryPickerFragment choosing a country for the
+    // open bottom sheet (this fragment's view is destroyed during that navigation).
+    private Address pendingFormState = null;
+    private boolean pendingIsAdd = false;
+    private boolean hasPendingCountryPick = false;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Registered in onCreate so it survives while CountryPickerFragment is on top.
         getParentFragmentManager().setFragmentResultListener(
                 CountryPickerFragment.RESULT_KEY, this,
-                (requestKey, bundle) -> {
-                    String name = bundle.getString(CountryPickerFragment.SELECTED_COUNTRY_KEY, "");
-                    selectedCountry = name;
-                    if (binding != null) {
-                        binding.tvCountry.setText(name.isEmpty() ? "Chọn tỉnh / thành phố" : name);
-                    }
+                (key, bundle) -> {
+                    if (!hasPendingCountryPick || pendingFormState == null) return;
+                    String country = bundle.getString(CountryPickerFragment.SELECTED_COUNTRY_KEY, "");
+                    Address updated = rebuildWithCountry(pendingFormState, country);
+                    hasPendingCountryPick = false;
+                    // Re-open the sheet with the new country once the view is back.
+                    showSheet(updated, pendingIsAdd);
                 });
     }
 
@@ -60,178 +82,276 @@ public class ShippingAddressFragment extends Fragment {
 
         viewModel = new ViewModelProvider(this).get(AddressViewModel.class);
 
-        chipAdapter = new AddressChipAdapter();
-        binding.rvSavedAddresses.setLayoutManager(
-                new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
-        binding.rvSavedAddresses.setAdapter(chipAdapter);
-        chipAdapter.setEditListener((address, position) -> prefill(address));
-        chipAdapter.setAddClickListener(this::clearForm);
+        adapter = new AddressSelectAdapter();
+        binding.rvSavedAddresses.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvSavedAddresses.setAdapter(adapter);
+        adapter.setSelectListener((address, position) -> { /* selection tracked in adapter */ });
+        adapter.setEditListener((address, position) -> showSheet(address, false));
 
-        // Cho phép horizontal scroll khi RecyclerView nằm trong NestedScrollView
-        binding.rvSavedAddresses.addOnItemTouchListener(new RecyclerView.OnItemTouchListener() {
-            private float startX, startY;
-
-            @Override
-            public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
-                switch (e.getAction()) {
-                    case MotionEvent.ACTION_DOWN:
-                        startX = e.getX();
-                        startY = e.getY();
-                        rv.getParent().requestDisallowInterceptTouchEvent(true);
-                        break;
-                    case MotionEvent.ACTION_MOVE:
-                        float dx = Math.abs(e.getX() - startX);
-                        float dy = Math.abs(e.getY() - startY);
-                        // Nếu movement chủ yếu là dọc → trả quyền intercept lại cho NestedScrollView
-                        if (dy > dx * 1.5f) {
-                            rv.getParent().requestDisallowInterceptTouchEvent(false);
-                        }
-                        break;
-                    case MotionEvent.ACTION_UP:
-                    case MotionEvent.ACTION_CANCEL:
-                        rv.getParent().requestDisallowInterceptTouchEvent(false);
-                        break;
-                }
-                return false;
-            }
-
-            @Override
-            public void onTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {}
-
-            @Override
-            public void onRequestDisallowInterceptTouchEvent(boolean b) {}
-        });
+        setupSwipeToDelete();
 
         binding.btnBack.setOnClickListener(v ->
-                NavHostFragment.findNavController(ShippingAddressFragment.this).popBackStack());
+                NavHostFragment.findNavController(this).popBackStack());
 
-        // Toggle "make this default" checkbox
-        binding.cbDefault.setOnClickListener(v -> {
-            defaultChecked = !defaultChecked;
-            updateDefaultCheck();
-        });
-
-        // Overflow menu: clear the form to enter a brand-new address
         binding.btnMore.setOnClickListener(v -> {
             PopupMenu popup = new PopupMenu(requireContext(), v);
-            popup.getMenu().add(0, 1, 0, "Add new address");
+            popup.getMenu().add(0, 1, 0, getString(R.string.addr_add_new));
             popup.setOnMenuItemClickListener(item -> {
-                if (item.getItemId() == 1) {
-                    clearForm();
-                    return true;
-                }
+                if (item.getItemId() == 1) { openAddSheet(); return true; }
                 return false;
             });
             popup.show();
         });
 
-        binding.rowCountry.setOnClickListener(v -> {
+        binding.btnAddNew.setOnClickListener(v -> openAddSheet());
+
+        binding.btnApply.setOnClickListener(v -> {
+            Address selected = adapter.getSelected();
+            if (selected == null) {
+                Toast.makeText(requireContext(), R.string.addr_empty, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            binding.btnApply.setEnabled(false);
+            viewModel.selectAddress(selected.getId());
+        });
+
+        observeViewModel();
+        viewModel.loadUserAddresses();
+    }
+
+    private void openAddSheet() {
+        showSheet(new Address(0, "", "", "", "", "", "", "", ""), true);
+    }
+
+    /**
+     * Swipe a card left to reveal a red delete affordance; releasing past the
+     * threshold asks for confirmation. ItemTouchHelper requests disallow-intercept
+     * on the parent during the gesture, so horizontal swipes never reach an outer
+     * ViewPager2 / NestedScrollView.
+     */
+    private void setupSwipeToDelete() {
+        final float density = getResources().getDisplayMetrics().density;
+        final float radius = 14f * density;
+        final float btnWidth = 76f * density;
+        final Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bgPaint.setColor(0xFF1A1A1A);
+        final Path btnPath = new Path();
+        // Round only the right corners; the straight left edge tucks under the card.
+        final float[] corners = {0, 0, radius, radius, radius, radius, 0, 0};
+        final Drawable trash = ContextCompat.getDrawable(requireContext(), R.drawable.ic_delete_bin);
+        if (trash != null) trash.setTint(0xFFFFFFFF);
+
+        ItemTouchHelper helper = new ItemTouchHelper(
+                new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+            @Override
+            public boolean onMove(@NonNull RecyclerView rv,
+                                  @NonNull RecyclerView.ViewHolder vh,
+                                  @NonNull RecyclerView.ViewHolder target) {
+                return false;
+            }
+
+            @Override
+            public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder vh) {
+                return 0.35f;
+            }
+
+            @Override
+            public void onSelectedChanged(@Nullable RecyclerView.ViewHolder vh, int actionState) {
+                super.onSelectedChanged(vh, actionState);
+                // While swiping, drop the selected (primary) border so the card reads
+                // as one piece with the black delete panel.
+                if (vh != null && actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
+                    vh.itemView.setBackgroundResource(R.drawable.bg_btn_outline_grey);
+                }
+            }
+
+            @Override
+            public void clearView(@NonNull RecyclerView rv, @NonNull RecyclerView.ViewHolder vh) {
+                super.clearView(rv, vh);
+                // Restore the correct (selected/plain) background once the gesture ends.
+                int pos = vh.getBindingAdapterPosition();
+                if (pos != RecyclerView.NO_POSITION) adapter.notifyItemChanged(pos);
+            }
+
+            @Override
+            public void onSwiped(@NonNull RecyclerView.ViewHolder vh, int direction) {
+                int pos = vh.getBindingAdapterPosition();
+                if (pos == RecyclerView.NO_POSITION) return;
+                // Remove the row right away — this is what ItemTouchHelper expects after a
+                // swipe, so it never leaves the card stuck open / the list frozen. If the
+                // user cancels, we re-insert it at the same position.
+                final Address a = adapter.removeAt(pos);
+                if (a == null) return;
+                final boolean[] handled = {false};
+                AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.addr_delete_title)
+                        .setMessage(R.string.addr_delete_msg)
+                        .setPositiveButton(R.string.addr_delete_confirm, (d, w) -> {
+                            handled[0] = true;
+                            viewModel.deleteAddress(a.getId());
+                        })
+                        .setNegativeButton(R.string.g_cancel, (d, w) -> {
+                            handled[0] = true;
+                            adapter.insertAt(pos, a);
+                        })
+                        .setOnDismissListener(d -> {
+                            if (!handled[0]) adapter.insertAt(pos, a); // back / outside tap
+                        })
+                        .create();
+                dialog.show();
+            }
+
+            @Override
+            public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView rv,
+                                    @NonNull RecyclerView.ViewHolder vh,
+                                    float dX, float dY, int actionState, boolean isActive) {
+                View item = vh.itemView;
+                // Limit the reveal to a fixed-width button; the card never slides past it.
+                float clamped = Math.max(dX, -btnWidth);
+                if (dX < 0) {
+                    float right = item.getRight();
+                    float visibleLeft = right - btnWidth;
+                    // Straight left edge tucked well under the card (only right corners
+                    // rounded) → no white lens between the card corner and the button:
+                    // they read as one connected unit.
+                    RectF rect = new RectF(
+                            visibleLeft - 2f * radius, item.getTop(), right, item.getBottom());
+                    btnPath.reset();
+                    btnPath.addRoundRect(rect, corners, Path.Direction.CW);
+                    c.drawPath(btnPath, bgPaint);
+
+                    if (trash != null) {
+                        int size = (int) (22 * density);
+                        int cx = (int) (right - btnWidth / 2f);
+                        int cy = (item.getTop() + item.getBottom()) / 2;
+                        trash.setBounds(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2);
+                        trash.draw(c);
+                    }
+                }
+                super.onChildDraw(c, rv, vh, clamped, dY, actionState, isActive);
+            }
+        });
+        helper.attachToRecyclerView(binding.rvSavedAddresses);
+    }
+
+    /** Opens the reusable bottom sheet for add (isAdd=true) or edit. */
+    private void showSheet(Address seed, boolean isAdd) {
+        EditAddressBottomSheet sheet = EditAddressBottomSheet.newInstance(seed, isAdd);
+
+        sheet.setListener(edited -> {
+            pendingFormState = null;
+            hasPendingCountryPick = false;
+            if (isAdd || edited.getId() <= 0) {
+                viewModel.saveShippingAddress(edited);
+            } else {
+                viewModel.updateAddress(edited);
+            }
+        });
+
+        sheet.setCountryPickListener((currentFormState, currentCountry) -> {
+            pendingFormState = currentFormState;
+            pendingIsAdd = isAdd;
+            hasPendingCountryPick = true;
+            sheet.dismiss();
             Bundle args = new Bundle();
-            args.putString(CountryPickerFragment.ARG_CURRENT_COUNTRY, selectedCountry);
+            args.putString(CountryPickerFragment.ARG_CURRENT_COUNTRY, currentCountry);
             NavHostFragment.findNavController(ShippingAddressFragment.this)
                     .navigate(R.id.action_shippingAddressFragment_to_countryPickerFragment, args);
         });
 
-        binding.btnSave.setOnClickListener(v -> {
-            Address addr = new Address(
-                    binding.etAddress.getText().toString().trim(),
-                    binding.etCity.getText().toString().trim(),
-                    binding.etPostcode.getText().toString().trim(),
-                    binding.etPhone.getText().toString().trim(),
-                    selectedCountry
-            );
-            addr.setDefault(defaultChecked);
-            binding.btnSave.setEnabled(false);
-            viewModel.saveShippingAddress(addr);
-        });
-
-        observeViewModel();
-        viewModel.loadShippingAddress();
-        viewModel.loadUserAddresses();
+        sheet.show(getChildFragmentManager(), isAdd ? "add_address" : "edit_address");
     }
 
     private void observeViewModel() {
-        viewModel.getCurrentAddressData().observe(getViewLifecycleOwner(), result -> {
-            if (result instanceof NetworkResult.Success) {
-                Address a = result.getData();
-                if (a == null) return;
-                prefill(a);
-            } else if (result instanceof NetworkResult.Error) {
-                Toast.makeText(requireContext(),
-                        "Could not load saved address: " + result.getMessage(),
-                        Toast.LENGTH_SHORT).show();
-            }
-        });
-
         viewModel.getAddressListData().observe(getViewLifecycleOwner(), result -> {
             if (result instanceof NetworkResult.Success) {
                 List<Address> list = result.getData();
                 boolean hasAddresses = list != null && !list.isEmpty();
-                binding.savedAddressesSection.setVisibility(hasAddresses ? View.VISIBLE : View.GONE);
-                chipAdapter.setItems(list);
+                adapter.setItems(list);
+                binding.rvSavedAddresses.setVisibility(hasAddresses ? View.VISIBLE : View.GONE);
+                binding.tvEmpty.setVisibility(hasAddresses ? View.GONE : View.VISIBLE);
+            } else if (result instanceof NetworkResult.Error) {
+                Toast.makeText(requireContext(),
+                        "Could not load saved addresses: " + result.getMessage(),
+                        Toast.LENGTH_SHORT).show();
             }
         });
 
-        viewModel.getDeleteData().observe(getViewLifecycleOwner(), result -> {
+        // Add result
+        viewModel.getAddressData().observe(getViewLifecycleOwner(), result -> {
             if (result instanceof NetworkResult.Success) {
+                Toast.makeText(requireContext(), getString(R.string.toast_shipping_saved),
+                        Toast.LENGTH_SHORT).show();
                 viewModel.loadUserAddresses();
             } else if (result instanceof NetworkResult.Error) {
                 Toast.makeText(requireContext(),
-                        "Delete failed: " + result.getMessage(), Toast.LENGTH_SHORT).show();
+                        "Save failed: " + result.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
 
-        viewModel.getAddressData().observe(getViewLifecycleOwner(), result -> {
-            if (result instanceof NetworkResult.Loading) {
-                binding.btnSave.setEnabled(false);
-            } else if (result instanceof NetworkResult.Success) {
-                Toast.makeText(requireContext(), getString(R.string.toast_shipping_saved),
-                        Toast.LENGTH_SHORT).show();
+        // Update result
+        viewModel.getUpdateData().observe(getViewLifecycleOwner(), result -> {
+            if (result instanceof NetworkResult.Success) {
+                viewModel.clearUpdateData();
+                viewModel.loadUserAddresses();
+            } else if (result instanceof NetworkResult.Error) {
+                viewModel.clearUpdateData();
+                Toast.makeText(requireContext(),
+                        "Could not save changes: " + result.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        // Delete result → reload (also restores a swiped item on failure)
+        viewModel.getDeleteData().observe(getViewLifecycleOwner(), result -> {
+            if (result instanceof NetworkResult.Success) {
+                viewModel.clearDeleteData();
+                viewModel.loadUserAddresses();
+            } else if (result instanceof NetworkResult.Error) {
+                viewModel.clearDeleteData();
+                Toast.makeText(requireContext(),
+                        "Delete failed: " + result.getMessage(), Toast.LENGTH_SHORT).show();
+                viewModel.loadUserAddresses();
+            }
+        });
+
+        // Set-default result → return to caller
+        viewModel.getSetDefaultData().observe(getViewLifecycleOwner(), result -> {
+            if (result instanceof NetworkResult.Success) {
+                viewModel.clearSetDefault();
                 NavHostFragment.findNavController(ShippingAddressFragment.this).popBackStack();
             } else if (result instanceof NetworkResult.Error) {
-                binding.btnSave.setEnabled(true);
+                viewModel.clearSetDefault();
+                if (binding != null) binding.btnApply.setEnabled(true);
                 Toast.makeText(requireContext(),
-                        "Save failed: " + result.getMessage(),
+                        "Could not select address: " + result.getMessage(),
                         Toast.LENGTH_SHORT).show();
             }
         });
 
         viewModel.getError().observe(getViewLifecycleOwner(), msg -> {
             if (msg == null || msg.isEmpty()) return;
-            binding.btnSave.setEnabled(true);
             Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
             viewModel.clearError();
         });
     }
 
-    private void clearForm() {
-        selectedCountry = "";
-        binding.tvCountry.setText("Chọn tỉnh / thành phố");
-        binding.etAddress.setText("");
-        binding.etCity.setText("");
-        binding.etPostcode.setText("");
-        binding.etPhone.setText("");
-        defaultChecked = false;
-        updateDefaultCheck();
-        binding.etAddress.requestFocus();
+    private Address rebuildWithCountry(Address src, String country) {
+        Address updated = new Address(
+                src.getId(),
+                nvl(src.getAddressTitle()),
+                nvl(src.getFullName()),
+                nvl(src.getStreet()),
+                nvl(src.getPhone()),
+                nvl(src.getCity()),
+                nvl(src.getState()),
+                country,
+                nvl(src.getPostcode())
+        );
+        updated.setDefault(src.isDefault());
+        return updated;
     }
 
-    private void updateDefaultCheck() {
-        binding.ivDefaultCheck.setImageResource(defaultChecked
-                ? R.drawable.ic_check_square_checked
-                : R.drawable.ic_check_square_unchecked);
-    }
-
-    private void prefill(Address a) {
-        selectedCountry = a.getCountry() == null ? "" : a.getCountry();
-        binding.tvCountry.setText(selectedCountry.isEmpty() ? "Chọn tỉnh / thành phố" : selectedCountry);
-        binding.etAddress.setText(a.getStreet() == null ? "" : a.getStreet());
-        binding.etCity.setText(a.getCity() == null ? "" : a.getCity());
-        binding.etPostcode.setText(a.getPostcode() == null ? "" : a.getPostcode());
-        binding.etPhone.setText(a.getPhone() == null ? "" : a.getPhone());
-        defaultChecked = a.isDefault();
-        updateDefaultCheck();
-    }
+    private static String nvl(String s) { return s != null ? s : ""; }
 
     @Override
     public void onDestroyView() {

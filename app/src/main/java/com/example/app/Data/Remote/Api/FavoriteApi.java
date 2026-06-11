@@ -9,10 +9,12 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface FavoriteApi {
     @GET("favorites")
-    Call<List<ProductListItemResponse>> getFavorites();
+    Call<List<ProductListItemResponse>> getFavorites(
+            @Query("page") int page, @Query("limit") int limit);
 
     @POST("favorites/{productId}")
     Call<Void> addFavorite(@Path("productId") long productId);

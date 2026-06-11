@@ -1,6 +1,7 @@
 package com.example.app.UI.Activity;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -20,9 +21,11 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.app.Adapter.ShopPagerAdapter;
+import com.example.app.Data.Remote.Api.APIClient;
 import com.example.app.R;
 import com.example.app.Util.LocaleHelper;
 import com.example.app.Util.NetworkResult;
+import com.example.app.Util.TokenManager;
 import com.example.app.ViewModel.CartViewModel;
 import com.example.app.ViewModel.FavoriteViewModel;
 import com.example.app.databinding.ActivityShopBinding;
@@ -48,6 +51,22 @@ public class ShopActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Rehydrate the API token on cold start. After login this Activity becomes
+        // the task root (CLEAR_TASK), so if the process is killed (low memory / crash)
+        // the OS can relaunch ShopActivity directly — without this, the static auth
+        // token is null and every screen loads unauthenticated (blank "Hi, User").
+        APIClient.init(this);
+        String token = TokenManager.getToken(this);
+        if (token == null || token.isEmpty()) {
+            // No session left → go back to the login flow.
+            Intent intent = new Intent(this, AuthActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+            return;
+        }
+        APIClient.setToken(token);
 
         binding = ActivityShopBinding.inflate(LayoutInflater.from(this));
         setContentView(binding.getRoot());

@@ -87,6 +87,8 @@ public class RegisterFragment extends Fragment {
                 binding.etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
                 binding.ivPasswordToggle.setImageResource(R.drawable.ic_eye_off);
             }
+            // setInputType resets the typeface to monospace — re-apply Poppins.
+            binding.etPassword.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.poppins));
             binding.etPassword.setSelection(binding.etPassword.getText().length());
         });
     }
@@ -108,6 +110,11 @@ public class RegisterFragment extends Fragment {
 
         if (name.isEmpty()) {
             binding.etName.setError("Username is required");
+            return false;
+        }
+        if (name.length() < 3 || name.length() > 64) {
+            // Mirror the backend's username min_length=3, max_length=64 rule.
+            binding.etName.setError("Username must be 3–64 characters");
             return false;
         }
         if (email.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {

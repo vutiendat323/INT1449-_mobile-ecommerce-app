@@ -1,6 +1,6 @@
 from typing import List, Tuple
 
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 from app.models.category import Category
@@ -39,17 +39,12 @@ class ProductRepository(BaseRepository[Product]):
         # --- Filters ---
         if params.q:
             q = params.q.strip()
-            # Use FULLTEXT MATCH … AGAINST for queries ≥ 3 chars (index minimum).
-            # Fall back to ILIKE for very short queries (1-2 chars) where FULLTEXT
-            # would return nothing due to MySQL's minimum token length.
-            if len(q) >= 3:
-                base_query = base_query.where(
-                    text("MATCH(products.title) AGAINST(:q IN BOOLEAN MODE)")
-                ).params(q=f"{q}*")
-            else:
-                base_query = base_query.where(
-                    Product.title.ilike(f"%{q}%")
-                )
+            # Case-insensitive substring match. (Previously this used a FULLTEXT
+            # MATCH … AGAINST, but no FULLTEXT index is declared on products.title,
+            # which raised "Can't find FULLTEXT index" on MySQL for every 3+ char
+            # query. ILIKE works on every engine and across the whole title.)
+            if q:
+                base_query = base_query.where(Product.title.ilike(f"%{q}%"))
         if params.category_id is not None:
             base_query = base_query.where(
                 Product.category_id == params.category_id

@@ -308,7 +308,16 @@
     <string name="addr_apply">Apply Changes</string>
     <string name="addr_new">New Address</string>
     <string name="addr_saved">Saved Addresses</string>
+    <string name="addr_saved_short">Saved Address</string>
     <string name="addr_add_new">Add New Address</string>
+    <string name="addr_add_new_plus">+  Add New Address</string>
+    <string name="addr_default_badge">Default</string>
+    <string name="addr_apply_select">Apply</string>
+    <string name="addr_add_save">Add Address</string>
+    <string name="addr_empty">No saved addresses yet. Tap “Add New Address” to create one.</string>
+    <string name="addr_delete_title">Delete address</string>
+    <string name="addr_delete_msg">Are you sure you want to delete this address?</string>
+    <string name="addr_delete_confirm">Delete</string>
     <string name="addr_choose_country">Choose your country</string>
     <string name="addr_hint_street">Street address</string>
     <string name="addr_hint_city">City</string>

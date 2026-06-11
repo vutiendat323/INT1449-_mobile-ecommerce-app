@@ -16,6 +16,8 @@ public class AddressViewModel extends ViewModel {
     private final LiveData<NetworkResult<Address>> currentAddressData;
     private final LiveData<NetworkResult<List<Address>>> addressListData;
     private final LiveData<NetworkResult<Boolean>> deleteData;
+    private final LiveData<NetworkResult<Address>> setDefaultData;
+    private final LiveData<NetworkResult<Address>> updateData;
     private final MutableLiveData<String> error = new MutableLiveData<>();
 
     public AddressViewModel() {
@@ -24,6 +26,8 @@ public class AddressViewModel extends ViewModel {
         this.currentAddressData = repository.getCurrentAddressData();
         this.addressListData = repository.getAddressListData();
         this.deleteData = repository.getDeleteData();
+        this.setDefaultData = repository.getSetDefaultData();
+        this.updateData = repository.getUpdateData();
     }
 
     /** Legacy method used by the old multi-address flow. Kept so existing callers compile. */
@@ -86,6 +90,12 @@ public class AddressViewModel extends ViewModel {
         return currentAddressData;
     }
 
+    public void selectAddress(int id) { repository.setDefaultAddress(id); }
+    public void updateAddress(Address address) { repository.updateAddress(address); }
+    public void clearSetDefault() { repository.clearSetDefault(); }
+    public void clearDeleteData() { repository.clearDeleteData(); }
+    public void clearUpdateData() { repository.clearUpdateData(); }
+
     public void deleteAddress(int id) {
         repository.deleteAddress(id);
     }
@@ -97,6 +107,9 @@ public class AddressViewModel extends ViewModel {
     public LiveData<NetworkResult<Boolean>> getDeleteData() {
         return deleteData;
     }
+
+    public LiveData<NetworkResult<Address>> getSetDefaultData() { return setDefaultData; }
+    public LiveData<NetworkResult<Address>> getUpdateData() { return updateData; }
 
     public LiveData<String> getError() {
         return error;

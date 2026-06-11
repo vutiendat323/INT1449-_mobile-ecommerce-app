@@ -19,7 +19,9 @@ public interface SearchApi {
             @Query("q") String query,
             @Query("sort") String sort,
             @Query("min_price") Float minPrice,
-            @Query("max_price") Float maxPrice
+            @Query("max_price") Float maxPrice,
+            @Query("page") int page,
+            @Query("limit") int limit
     );
 
     @GET("products/search-suggestions")

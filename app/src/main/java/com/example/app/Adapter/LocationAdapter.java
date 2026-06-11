@@ -31,6 +31,7 @@ public class LocationAdapter extends ListAdapter<Address, LocationAdapter.ViewHo
         @Override
         public boolean areContentsTheSame(@NonNull Address o, @NonNull Address n) {
             return o.getId() == n.getId()
+                    && o.isDefault() == n.isDefault()
                     && strEq(o.getCity(), n.getCity())
                     && strEq(o.getStreet(), n.getStreet());
         }
@@ -92,6 +93,7 @@ public class LocationAdapter extends ListAdapter<Address, LocationAdapter.ViewHo
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Address a = getItem(position);
         holder.binding.tvLocationName.setText(titleOf(a));
+        holder.binding.tvDefaultBadge.setVisibility(a.isDefault() ? View.VISIBLE : View.GONE);
         holder.binding.tvLocationSubtitle.setText(subtitleOf(a));
 
         holder.binding.getRoot().setBackgroundResource(

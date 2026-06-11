@@ -100,6 +100,7 @@ public class AddressSelectionFragment extends Fragment {
 
         observeAddresses();
         observeAddResult();
+        observeUpdateResult();
 
         binding.btnAddNew.setOnClickListener(v ->
                 showAddSheet(new Address(0, "", "", "", "", "", "", "", "")));
@@ -148,6 +149,9 @@ public class AddressSelectionFragment extends Fragment {
             updateCurrentLocationField(edited);
             pendingEditAddress = null;
             pendingEditPosition = -1;
+            if (edited.getId() > 0) {
+                addressViewModel.updateAddress(edited);
+            }
         });
 
         sheet.setCountryPickListener((currentFormState, currentCountry) -> {
@@ -167,7 +171,7 @@ public class AddressSelectionFragment extends Fragment {
 
     /** Opens the bottom sheet to enter a brand-new address; persists it via the API. */
     private void showAddSheet(Address seed) {
-        EditAddressBottomSheet sheet = EditAddressBottomSheet.newInstance(seed);
+        EditAddressBottomSheet sheet = EditAddressBottomSheet.newInstance(seed, true);
 
         sheet.setListener(edited -> {
             pendingEditAddress = null;
@@ -188,6 +192,19 @@ public class AddressSelectionFragment extends Fragment {
         });
 
         sheet.show(getChildFragmentManager(), "add_address");
+    }
+
+    private void observeUpdateResult() {
+        addressViewModel.getUpdateData().observe(getViewLifecycleOwner(), result -> {
+            if (result instanceof NetworkResult.Success) {
+                addressViewModel.clearUpdateData();
+                addressViewModel.loadUserAddresses();
+            } else if (result instanceof NetworkResult.Error) {
+                addressViewModel.clearUpdateData();
+                Toast.makeText(requireContext(),
+                        "Could not save changes: " + result.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void observeAddResult() {

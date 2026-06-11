@@ -24,7 +24,9 @@ final class AuthRefresher {
 
     static TokenResponse refreshSync(String refreshToken) {
         try {
-            String body = "{\"refresh_token\":\"" + refreshToken + "\"}";
+            java.util.Map<String, String> payload = new java.util.HashMap<>();
+            payload.put("refresh_token", refreshToken);
+            String body = GSON.toJson(payload);
             Request req = new Request.Builder()
                     .url(APIClient.BASE_URL + "auth/refresh")
                     .post(RequestBody.create(JSON, body))

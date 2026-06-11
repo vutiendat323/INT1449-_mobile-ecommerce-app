@@ -1,10 +1,12 @@
 """Order business logic."""
 
+from decimal import ROUND_HALF_UP, Decimal
 from typing import List
 
 from sqlalchemy import delete, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.constants import DELIVERY_FEE, TAX_RATE
 from app.core.exceptions import BadRequestException, NotFoundException
 from app.models.cart import CartItem
 from app.models.order import Order, OrderItem
@@ -78,10 +80,18 @@ async def place_order(
                 f"Requested: {item.quantity}, available: {available}."
             )
 
-    # 4. Server-side total calculation — never trust client values
-    total_price = sum(
-        float(product_map[item.product_id].price) * item.quantity
-        for item in cart_items
+    # 4. Server-side total calculation — never trust client values.
+    #    Computed with Decimal (money), then quantized to 2 dp. The breakdown
+    #    (subtotal + flat delivery fee + percentage tax) MUST match the mobile
+    #    client's CartViewModel so the amount shown == the amount charged/stored.
+    subtotal = sum(
+        (product_map[item.product_id].price * item.quantity for item in cart_items),
+        Decimal("0"),
+    )
+    delivery_fee = DELIVERY_FEE if subtotal > 0 else Decimal("0")
+    tax = subtotal * TAX_RATE
+    total_price = (subtotal + delivery_fee + tax).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
     )
 
     # 4. Resolve shipping address
@@ -150,7 +160,7 @@ async def place_order(
                 size=item.size,
                 color=item.color,
                 quantity=item.quantity,
-                unit_price=float(product_map[item.product_id].price),
+                unit_price=product_map[item.product_id].price,
             )
         )
     await db.flush()
