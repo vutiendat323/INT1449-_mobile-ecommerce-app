@@ -290,22 +290,10 @@ public class ProductDetailFragment extends Fragment {
     }
 
     private void loading(boolean isLoading) {
-        if (isLoading) {
-            binding.btnAddToCart.setEnabled(false);
-            binding.btnAddToCart.setText("");
-            binding.btnAddToCart.setCompoundDrawables(null, null, null, null);
-            binding.pbAddToCart.setVisibility(View.VISIBLE);
-        } else {
-            binding.btnAddToCart.setEnabled(true);
-            binding.btnAddToCart.setText(R.string.detail_add_to_cart);
-            binding.pbAddToCart.setVisibility(View.INVISIBLE);
-
-            Drawable icon = ContextCompat.getDrawable(requireContext(), R.drawable.cart_icon);
-            if (icon != null) {
-                icon.setTint(getResources().getColor(R.color.white));
-                binding.btnAddToCart.setCompoundDrawablesWithIntrinsicBounds(icon, null, null, null);
-            }
-        }
+        // Hide the whole button and show only the spinner (consistent app-wide).
+        // INVISIBLE keeps the button's space so the layout doesn't jump.
+        binding.btnAddToCart.setVisibility(isLoading ? View.INVISIBLE : View.VISIBLE);
+        binding.pbAddToCart.setVisibility(isLoading ? View.VISIBLE : View.INVISIBLE);
     }
 
     @Override

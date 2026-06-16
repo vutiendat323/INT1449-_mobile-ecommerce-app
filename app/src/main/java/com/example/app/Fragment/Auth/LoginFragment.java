@@ -9,6 +9,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
@@ -26,6 +28,12 @@ import com.example.app.R;
 import com.example.app.Util.NetworkResult;
 import com.example.app.ViewModel.AuthViewModel;
 import com.example.app.databinding.FragmentLoginBinding;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.snackbar.Snackbar;
 
 
@@ -33,6 +41,50 @@ public class LoginFragment extends Fragment {
     private FragmentLoginBinding binding;
     private AuthViewModel viewModel;
     private boolean passwordVisible = false;
+    private GoogleSignInClient googleSignInClient;
+    private ActivityResultLauncher<Intent> googleSignInLauncher;
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // Assigned here (not just onViewCreated) because the launcher callback
+        // below can be dispatched around fragment re-creation, before the view
+        // is ready — touching viewModel then would NPE.
+        viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+
+        // Request an ID token (verified server-side) + email. The web client ID is
+        // the OAuth 2.0 *Web* client, and must match the backend's GOOGLE_CLIENT_ID.
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.google_web_client_id))
+                .requestEmail()
+                .build();
+        googleSignInClient = GoogleSignIn.getClient(requireActivity(), gso);
+
+        // Register here (not in onViewCreated) so the launcher is ready before STARTED.
+        googleSignInLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    Task<GoogleSignInAccount> task =
+                            GoogleSignIn.getSignedInAccountFromIntent(result.getData());
+                    try {
+                        GoogleSignInAccount account = task.getResult(ApiException.class);
+                        String idToken = account != null ? account.getIdToken() : null;
+                        if (idToken != null) {
+                            viewModel.googleLogin(idToken);
+                        } else {
+                            loading(false);
+                            Toast.makeText(requireContext(),
+                                    getString(R.string.toast_login_failed), Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (ApiException e) {
+                        // Includes user-cancelled (status 12501) and config errors (10).
+                        loading(false);
+                        Toast.makeText(requireContext(),
+                                getString(R.string.toast_login_failed), Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -44,7 +96,7 @@ public class LoginFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        // viewModel is created in onCreate().
 
         Typeface tf = ResourcesCompat.getFont(requireContext(), R.font.poppins);
         binding.etEmail.setTypeface(tf);
@@ -61,11 +113,14 @@ public class LoginFragment extends Fragment {
                     APIClient.init(requireContext());
                     APIClient.setToken(resp.getAccessToken());
                 }
+                // Clear the result so re-observing (rotation/back) won't re-navigate.
+                viewModel.resetLogin();
                 Intent intent = new Intent(getActivity(), ShopActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
             } else if (result instanceof NetworkResult.Error) {
                 loading(false);
+                viewModel.resetLogin();
                 Toast.makeText(requireContext(), getString(R.string.toast_login_failed), Toast.LENGTH_SHORT).show();
             }
         });
@@ -101,6 +156,13 @@ public class LoginFragment extends Fragment {
                 viewModel.login(binding.etEmail.getText().toString().trim(),
                         binding.etPassword.getText().toString());
             }
+        });
+
+        binding.btnGoogle.setOnClickListener(v -> {
+            loading(true);
+            // Sign out first so the account chooser is always shown (no silent re-login).
+            googleSignInClient.signOut().addOnCompleteListener(t ->
+                    googleSignInLauncher.launch(googleSignInClient.getSignInIntent()));
         });
 
         binding.tvRegister.setOnClickListener(v ->
@@ -143,13 +205,13 @@ public class LoginFragment extends Fragment {
 
     private void loading(boolean isLoading) {
         if (isLoading) {
+            // Hide the whole button (INVISIBLE keeps its space so layout doesn't
+            // jump) and show only the centered spinner.
             binding.ivLogin.setVisibility(View.INVISIBLE);
             binding.pbLogin.setVisibility(View.VISIBLE);
-            binding.ivLogin.setEnabled(false);
         } else {
             binding.ivLogin.setVisibility(View.VISIBLE);
             binding.pbLogin.setVisibility(View.GONE);
-            binding.ivLogin.setEnabled(true);
         }
     }
 

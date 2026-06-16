@@ -6,9 +6,15 @@ SQLAlchemy constructs live here.
 """
 
 import random
+import re
 import string
 from datetime import datetime, timedelta, timezone
 
+from fastapi.concurrency import run_in_threadpool
+from google.auth.exceptions import GoogleAuthError
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token as google_id_token
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -26,9 +32,11 @@ from app.core.security import (
     verify_password,
 )
 from app.repositories.user_repo import UserRepository
-from app.schemas.auth import ForgotPasswordRequest, LoginRequest, RefreshRequest, RegisterRequest, ResetPasswordRequest, TokenResponse
+from app.schemas.auth import ForgotPasswordRequest, LoginRequest, RefreshRequest, RegisterRequest, ResetPasswordRequest, SocialLoginRequest, TokenResponse
 from app.schemas.user import ChangePasswordRequest, UpdateProfileRequest, UserProfile
 from app.services import email_service
+
+_GOOGLE_ISSUERS = ("accounts.google.com", "https://accounts.google.com")
 
 
 # ---------------------------------------------------------------------------
@@ -113,13 +121,153 @@ async def login(db: AsyncSession, req: LoginRequest) -> TokenResponse:
     repo = UserRepository(db)
     user = await repo.get_by_email(req.email)
 
-    if user is None or not verify_password(req.password, user.hashed_password):
+    # ``hashed_password is None`` for social-only accounts (no local password set):
+    # treat as invalid credentials instead of letting bcrypt choke on None.
+    if user is None or user.hashed_password is None or not verify_password(
+        req.password, user.hashed_password
+    ):
         raise UnauthorizedException("Invalid email or password")
 
     if not user.is_active:
         raise UnauthorizedException("Account is disabled")
 
     return _build_token_response(user)
+
+
+# ---------------------------------------------------------------------------
+# Social login (Google now; Facebook reuses _social_login later)
+# ---------------------------------------------------------------------------
+def _verify_google_id_token(token: str) -> dict:
+    """Verify a Google ID token's signature, expiry and audience.
+
+    Blocking (fetches Google's public certs) — call via ``run_in_threadpool``.
+    Raises ``ValueError`` on any verification failure.
+    """
+    request = google_requests.Request()
+    return google_id_token.verify_oauth2_token(token, request, settings.GOOGLE_CLIENT_ID)
+
+
+async def _generate_unique_username(repo: UserRepository, email: str) -> str:
+    """Derive a unique username from the email local-part for a new social account."""
+    base = re.sub(r"[^a-zA-Z0-9_.]", "", email.split("@", 1)[0]) or "user"
+    base = base[:50]
+    if len(base) < 3:
+        base = (base + "user")[:50]
+    if not await repo.username_exists(base):
+        return base
+    for i in range(1, 100000):
+        candidate = f"{base}{i}"[:64]
+        if not await repo.username_exists(candidate):
+            return candidate
+    raise ConflictException("Could not generate a unique username")
+
+
+async def _social_login(
+    db: AsyncSession,
+    *,
+    provider: str,
+    sub: str,
+    email: str,
+    email_verified: bool,
+    full_name: str | None = None,
+    avatar_url: str | None = None,
+) -> TokenResponse:
+    """Resolve a social identity to a local account and issue a token pair.
+
+    1. Already linked to (provider, sub) → log in.
+    2. Email matches an existing account → auto-link the provider and log in
+       (existing password, if any, is preserved). Only allowed when the
+       provider asserts the email is verified, otherwise this would let anyone
+       who controls an *unverified* address take over the matching account.
+    3. Otherwise → create a new social-only account.
+    """
+    repo = UserRepository(db)
+
+    user = await repo.get_by_provider(provider, sub)
+    if user is not None:
+        if not user.is_active:
+            raise UnauthorizedException("Account is disabled")
+        return _build_token_response(user)
+
+    # Not linked yet. Refuse to trust an unverified email for matching/creation.
+    if not email_verified:
+        raise UnauthorizedException("Email address is not verified by the provider")
+
+    existing = await repo.get_by_email(email)
+    if existing is not None:
+        if not existing.is_active:
+            raise UnauthorizedException("Account is disabled")
+        # Auto-link: attach the provider identity to the existing account.
+        updates: dict = {"auth_provider": provider, "provider_sub": sub}
+        if avatar_url and not existing.avatar_url:
+            updates["avatar_url"] = avatar_url
+        user = await repo.update(existing, updates)
+        return _build_token_response(user)
+
+    # Brand-new account. Guard against a concurrent first login racing us to the
+    # same email/username unique constraint: on conflict, roll back and re-fetch.
+    try:
+        user = await repo.create(
+            {
+                "username": await _generate_unique_username(repo, email),
+                "email": email,
+                "hashed_password": None,
+                "full_name": full_name,
+                "avatar_url": avatar_url,
+                "auth_provider": provider,
+                "provider_sub": sub,
+                "is_active": True,
+            }
+        )
+    except IntegrityError:
+        await db.rollback()
+        user = await repo.get_by_provider(provider, sub) or await repo.get_by_email(email)
+        if user is None:
+            raise
+        if not user.is_active:
+            raise UnauthorizedException("Account is disabled")
+
+    return _build_token_response(user)
+
+
+async def google_login(db: AsyncSession, req: SocialLoginRequest) -> TokenResponse:
+    """Verify a Google ID token and log the user in (creating/linking as needed).
+
+    Raises
+    ------
+    BadRequestException
+        If Google login is not configured on the server.
+    UnauthorizedException
+        If the ID token is invalid, expired, has the wrong audience/issuer, or
+        is missing required claims.
+    """
+    if not settings.GOOGLE_CLIENT_ID:
+        raise BadRequestException("Google login is not configured")
+
+    try:
+        payload = await run_in_threadpool(_verify_google_id_token, req.id_token)
+    except (ValueError, GoogleAuthError):
+        # Bad signature/expiry/audience, or a transport error fetching Google's
+        # certs — either way the token can't be trusted. Treat as unauthorized.
+        raise UnauthorizedException("Invalid Google ID token")
+
+    if payload.get("iss") not in _GOOGLE_ISSUERS:
+        raise UnauthorizedException("Invalid Google ID token issuer")
+
+    sub = payload.get("sub")
+    email = payload.get("email")
+    if not sub or not email:
+        raise UnauthorizedException("Google ID token is missing required claims")
+
+    return await _social_login(
+        db,
+        provider="google",
+        sub=sub,
+        email=email,
+        email_verified=bool(payload.get("email_verified")),
+        full_name=payload.get("name"),
+        avatar_url=payload.get("picture"),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +393,12 @@ async def change_password(
         req.validate_match()
     except ValueError as exc:
         raise BadRequestException(str(exc)) from exc
+
+    # Social-only accounts have no current password to verify against.
+    if user.hashed_password is None:
+        raise BadRequestException(
+            "This account has no password. Use 'Forgot password' to set one."
+        )
 
     if not verify_password(req.current_password, user.hashed_password):
         raise UnauthorizedException("Current password is incorrect")

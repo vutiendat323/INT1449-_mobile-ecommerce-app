@@ -54,6 +54,13 @@ android {
 }
 
 dependencies {
+    // Adding play-services-auth pulls in androidx.loader, which shifts dependency
+    // selection so the full `lifecycle-livedata` artifact (the one carrying the
+    // Java `Transformations` API used by CartViewModel) no longer lands on the
+    // compile classpath — only `lifecycle-livedata-core` does. Declare it
+    // explicitly so `Transformations` stays available.
+    implementation "androidx.lifecycle:lifecycle-livedata:2.9.0"
+
     implementation libs.appcompat
     implementation libs.material
     implementation libs.activity
@@ -62,6 +69,8 @@ dependencies {
     implementation libs.navigation.ui.ktx
     implementation libs.fragment
     implementation libs.firebase.database
+    // Google Sign-In (gets an ID token the backend verifies)
+    implementation libs.play.services.auth
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core

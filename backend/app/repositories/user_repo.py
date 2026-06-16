@@ -30,6 +30,16 @@ class UserRepository(BaseRepository[User]):
         )
         return result.scalars().first()
 
+    async def get_by_provider(self, provider: str, provider_sub: str) -> User | None:
+        """Look up a user previously linked to a social provider."""
+        result = await self._db.execute(
+            select(User).where(
+                User.auth_provider == provider,
+                User.provider_sub == provider_sub,
+            )
+        )
+        return result.scalars().first()
+
     async def email_exists(self, email: str) -> bool:
         return await self.get_by_email(email) is not None
 

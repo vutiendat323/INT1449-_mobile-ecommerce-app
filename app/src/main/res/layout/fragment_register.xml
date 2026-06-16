@@ -167,20 +167,34 @@
                 android:src="@drawable/ic_eye_off" />
         </LinearLayout>
 
-        <!-- Create Account Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/ivRegister"
+        <!-- Create Account Button + centered spinner overlay -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="28dp"
-            android:fontFamily="@font/poppins"
-            android:text="@string/btn_create_account"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/kutuku_primary"
-            app:cornerRadius="50dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/ivRegister"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:fontFamily="@font/poppins"
+                android:text="@string/btn_create_account"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/kutuku_primary"
+                app:cornerRadius="50dp" />
+
+            <ProgressBar
+                android:id="@+id/pbRegister"
+                style="?android:attr/progressBarStyle"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/kutuku_primary"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <!-- Or using other method divider -->
         <LinearLayout

@@ -138,10 +138,9 @@ public class EditProfileFragment extends Fragment {
 
     private void loading(boolean isLoading) {
         isSaving = isLoading;
-        // Keep the button purple (don't use setEnabled, which greys it out) — the
-        // double-tap guard in saveProfile() prevents duplicate submits instead.
-        // Hide the label while the spinner shows so they don't overlap.
-        binding.btnSaveChanges.setText(isLoading ? "" : getString(R.string.ep_save_changes));
+        // Hide the whole button and show only the spinner (consistent app-wide).
+        // The double-tap guard in saveProfile() still prevents duplicate submits.
+        binding.btnSaveChanges.setVisibility(isLoading ? View.INVISIBLE : View.VISIBLE);
         binding.pbSaving.setVisibility(isLoading ? View.VISIBLE : View.GONE);
     }
 

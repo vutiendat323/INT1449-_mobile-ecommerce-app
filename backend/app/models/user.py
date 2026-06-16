@@ -21,7 +21,15 @@ class User(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     username: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
-    hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
+    # Nullable: social-only accounts (Google/Facebook) have no local password.
+    hashed_password: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    # Which mechanism the account was created with / can authenticate through.
+    # "local" = email+password; "google"/"facebook" = social login.
+    auth_provider: Mapped[str] = mapped_column(
+        String(16), default="local", server_default="local", nullable=False
+    )
+    # The provider's stable unique user id (Google "sub", Facebook id). NULL for local accounts.
+    provider_sub: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
     full_name: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
     phone: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
     avatar_url: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)

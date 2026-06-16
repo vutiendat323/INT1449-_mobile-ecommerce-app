@@ -11,6 +11,8 @@ import android.widget.Toast;
 
 import androidx.core.content.res.ResourcesCompat;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -26,12 +28,60 @@ import com.example.app.R;
 import com.example.app.Util.NetworkResult;
 import com.example.app.ViewModel.AuthViewModel;
 import com.example.app.databinding.FragmentRegisterBinding;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.Task;
 
 
 public class RegisterFragment extends Fragment {
     private FragmentRegisterBinding binding;
     private AuthViewModel viewModel;
     private boolean passwordVisible = false;
+    private GoogleSignInClient googleSignInClient;
+    private ActivityResultLauncher<Intent> googleSignInLauncher;
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // Assigned here so the launcher callback (registered below) never touches
+        // a null viewModel if dispatched around fragment re-creation.
+        viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+
+        // Same Google Sign-In flow as LoginFragment — "Sign up with Google" and
+        // "Sign in with Google" both resolve to the same /auth/google endpoint
+        // (it creates the account on first use).
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.google_web_client_id))
+                .requestEmail()
+                .build();
+        googleSignInClient = GoogleSignIn.getClient(requireActivity(), gso);
+
+        googleSignInLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    Task<GoogleSignInAccount> task =
+                            GoogleSignIn.getSignedInAccountFromIntent(result.getData());
+                    try {
+                        GoogleSignInAccount account = task.getResult(ApiException.class);
+                        String idToken = account != null ? account.getIdToken() : null;
+                        if (idToken != null) {
+                            viewModel.googleLogin(idToken);
+                        } else {
+                            loading(false);
+                            Toast.makeText(requireContext(),
+                                    getString(R.string.toast_login_failed), Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (ApiException e) {
+                        loading(false);
+                        Toast.makeText(requireContext(),
+                                getString(R.string.toast_login_failed), Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -43,7 +93,7 @@ public class RegisterFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        // viewModel is created in onCreate().
 
         Typeface tf = ResourcesCompat.getFont(requireContext(), R.font.poppins);
         binding.etName.setTypeface(tf);
@@ -71,8 +121,39 @@ public class RegisterFragment extends Fragment {
             }
         });
 
+        // Google sign-up result arrives on the shared login stream.
+        viewModel.getLoginData().observe(getViewLifecycleOwner(), result -> {
+            if (result instanceof NetworkResult.Loading) {
+                loading(true);
+            } else if (result instanceof NetworkResult.Success) {
+                loading(false);
+                TokenResponse resp = ((NetworkResult.Success<TokenResponse>) result).getData();
+                if (resp != null && resp.getAccessToken() != null) {
+                    TokenManager.saveTokens(requireContext(), resp.getAccessToken(), resp.getRefreshToken());
+                    APIClient.init(requireContext());
+                    APIClient.setToken(resp.getAccessToken());
+                }
+                // Clear so a stale Success isn't replayed when this screen re-observes.
+                viewModel.resetLogin();
+                Intent intent = new Intent(getActivity(), ShopActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+            } else if (result instanceof NetworkResult.Error) {
+                loading(false);
+                viewModel.resetLogin();
+                Toast.makeText(requireContext(),
+                        getString(R.string.toast_login_failed), Toast.LENGTH_SHORT).show();
+            }
+        });
+
         binding.ivRegister.setOnClickListener(v -> {
             if (validate()) register();
+        });
+
+        binding.btnGoogle.setOnClickListener(v -> {
+            loading(true);
+            googleSignInClient.signOut().addOnCompleteListener(t ->
+                    googleSignInLauncher.launch(googleSignInClient.getSignInIntent()));
         });
 
         binding.tvLogin.setOnClickListener(v ->
@@ -129,7 +210,13 @@ public class RegisterFragment extends Fragment {
     }
 
     private void loading(boolean isLoading) {
-        binding.ivRegister.setEnabled(!isLoading);
+        if (isLoading) {
+            binding.ivRegister.setVisibility(View.INVISIBLE);
+            binding.pbRegister.setVisibility(View.VISIBLE);
+        } else {
+            binding.ivRegister.setVisibility(View.VISIBLE);
+            binding.pbRegister.setVisibility(View.GONE);
+        }
     }
 
     @Override

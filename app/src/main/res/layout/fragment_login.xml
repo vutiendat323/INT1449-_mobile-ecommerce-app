@@ -137,30 +137,35 @@
             android:textColor="@color/kutuku_primary"
             android:textSize="13sp" />
 
-        <!-- Login Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/ivLogin"
+        <!-- Login Button + centered spinner overlay -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="24dp"
-            android:fontFamily="@font/poppins"
-            android:text="@string/btn_login"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/kutuku_primary"
-            app:cornerRadius="50dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp">
 
-        <!-- ProgressBar over button -->
-        <ProgressBar
-            android:id="@+id/pbLogin"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="-43dp"
-            android:indeterminateTint="@color/white"
-            android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/ivLogin"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:fontFamily="@font/poppins"
+                android:text="@string/btn_login"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/kutuku_primary"
+                app:cornerRadius="50dp" />
+
+            <!-- Standard circular spinner shown in place of the hidden button -->
+            <ProgressBar
+                android:id="@+id/pbLogin"
+                style="?android:attr/progressBarStyle"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/kutuku_primary"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <!-- Or using other method divider -->
         <LinearLayout

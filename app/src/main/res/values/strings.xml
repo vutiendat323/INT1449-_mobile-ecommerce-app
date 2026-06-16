@@ -366,6 +366,9 @@
     <string name="li_no_products">No products found</string>
     <string name="login_google">Sign In with Google</string>
     <string name="login_facebook">Sign In with Facebook</string>
+    <!-- Google OAuth 2.0 *Web* client ID. Replace with the value from Google Cloud
+         Console → Credentials. Must match backend GOOGLE_CLIENT_ID. Not translated. -->
+    <string name="google_web_client_id" translatable="false">964796350197-vje99m0npf83pi8ujgrc6r97ed4rimvj.apps.googleusercontent.com</string>
     <string name="register_other_method">Or using other method</string>
     <string name="register_google">Sign Up with Google</string>
     <string name="register_facebook">Sign Up with Facebook</string>

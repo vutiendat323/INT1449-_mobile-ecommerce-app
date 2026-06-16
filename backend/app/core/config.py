@@ -22,6 +22,15 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str = ""
     SMTP_FROM_NAME: str = "Kutuku"
 
+    # Social login — OAuth provider credentials
+    # Google: the OAuth 2.0 **Web** client ID. Used as the audience when verifying
+    # the ID token the Android app sends. Must match the client ID the app requests
+    # the token for (GoogleSignInOptions.requestIdToken).
+    GOOGLE_CLIENT_ID: str = ""
+    # Facebook (reserved — not wired yet)
+    FACEBOOK_APP_ID: str = ""
+    FACEBOOK_APP_SECRET: str = ""
+
     # CORS — comma-separated list of allowed origins, or "*" for development
     CORS_ORIGINS: str = "*"
 

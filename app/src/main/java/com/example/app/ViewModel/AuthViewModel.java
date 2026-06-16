@@ -44,6 +44,14 @@ public class AuthViewModel extends ViewModel {
         return _loginData;
     }
 
+    public void googleLogin(String idToken) {
+        authRepository.googleLogin(idToken);
+    }
+
+    public void resetLogin() {
+        authRepository.resetLogin();
+    }
+
     public void forgotPassword(String email) {
         authRepository.forgotPassword(email);
     }

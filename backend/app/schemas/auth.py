@@ -27,6 +27,14 @@ class RefreshRequest(BaseModel):
     refresh_token: str = Field(..., min_length=1)
 
 
+class SocialLoginRequest(BaseModel):
+    """Payload for social login. ``id_token`` is the Google ID token (JWT)
+    obtained on the client via Google Sign-In. The server verifies it against
+    GOOGLE_CLIENT_ID before trusting any claim inside it."""
+
+    id_token: str = Field(..., min_length=1)
+
+
 class TokenResponse(BaseModel):
     access_token: str
     refresh_token: str

@@ -168,10 +168,10 @@
 
                 <ProgressBar
                     android:id="@+id/pbAddToCart"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:layout_gravity="center"
-                    android:indeterminateTint="@color/white"
+                    android:indeterminateTint="@color/kutuku_primary"
                     android:visibility="invisible" />
 
             </FrameLayout>

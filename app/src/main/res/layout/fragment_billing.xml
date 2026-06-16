@@ -126,7 +126,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:indeterminateTint="@color/g_blue"
+                android:indeterminateTint="@color/kutuku_primary"
                 android:visibility="gone" />
 
         </FrameLayout>
@@ -232,11 +232,11 @@
 
             <ProgressBar
                 android:id="@+id/pbPlaceOrder"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:layout_gravity="center"
                 android:elevation="5dp"
-                android:indeterminateTint="@color/white"
+                android:indeterminateTint="@color/kutuku_primary"
                 android:visibility="invisible" />
 
         </FrameLayout>

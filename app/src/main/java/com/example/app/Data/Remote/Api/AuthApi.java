@@ -3,6 +3,7 @@ package com.example.app.Data.Remote.Api;
 import com.example.app.Data.Remote.Model.ChangePasswordRequest;
 import com.example.app.Data.Remote.Model.CloudinarySignatureResponse;
 import com.example.app.Data.Remote.Model.ForgotPasswordRequest;
+import com.example.app.Data.Remote.Model.GoogleLoginRequest;
 import com.example.app.Data.Remote.Model.LoginRequest;
 import com.example.app.Data.Remote.Model.MessageResponse;
 import com.example.app.Data.Remote.Model.RegisterRequest;
@@ -24,6 +25,9 @@ public interface AuthApi {
 
     @POST("auth/login")
     Call<TokenResponse> login(@Body LoginRequest request);
+
+    @POST("auth/google")
+    Call<TokenResponse> googleLogin(@Body GoogleLoginRequest request);
 
     @POST("auth/forgot-password")
     Call<MessageResponse> forgotPassword(@Body ForgotPasswordRequest request);

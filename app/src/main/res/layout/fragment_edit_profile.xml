@@ -338,10 +338,10 @@
 
                 <ProgressBar
                     android:id="@+id/pbSaving"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:layout_gravity="center"
-                    android:indeterminateTint="#FFFFFF"
+                    android:indeterminateTint="@color/kutuku_primary"
                     android:visibility="gone" />
             </FrameLayout>
 

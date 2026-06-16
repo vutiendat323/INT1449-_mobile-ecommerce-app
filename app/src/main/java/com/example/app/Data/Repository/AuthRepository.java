@@ -9,6 +9,7 @@ import com.example.app.Data.Remote.Api.APIClient;
 import com.example.app.Data.Remote.Api.AuthApi;
 import com.example.app.Data.Remote.Model.ChangePasswordRequest;
 import com.example.app.Data.Remote.Model.ForgotPasswordRequest;
+import com.example.app.Data.Remote.Model.GoogleLoginRequest;
 import com.example.app.Data.Remote.Model.LoginRequest;
 import com.example.app.Data.Remote.Model.MessageResponse;
 import com.example.app.Data.Remote.Model.RegisterRequest;
@@ -85,6 +86,36 @@ public class AuthRepository {
 
     public LiveData<NetworkResult<TokenResponse>> getLoginData() {
         return loginData;
+    }
+
+    /** Clear the last login result so a re-observing screen doesn't replay a
+     *  stale Success and auto-navigate. Mirrors resetRegister()/resetForgotPassword(). */
+    public void resetLogin() {
+        loginData.postValue(null);
+    }
+
+    /**
+     * Exchange a Google ID token for our own JWT. Posts to the same
+     * {@link #loginData} stream as email/password login so the UI handles
+     * success (save token + navigate) and failure identically.
+     */
+    public void googleLogin(String idToken) {
+        loginData.setValue(new NetworkResult.Loading<>());
+        authApi.googleLogin(new GoogleLoginRequest(idToken)).enqueue(new Callback<TokenResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<TokenResponse> call, @NonNull Response<TokenResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    loginData.postValue(new NetworkResult.Success<>(response.body()));
+                } else {
+                    loginData.postValue(new NetworkResult.Error<>(ApiErrorParser.fromResponse(response), null));
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<TokenResponse> call, @NonNull Throwable t) {
+                loginData.postValue(new NetworkResult.Error<>(ApiErrorParser.fromThrowable(t), null));
+            }
+        });
     }
 
     public void forgotPassword(String email) {

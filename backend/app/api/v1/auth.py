@@ -12,7 +12,7 @@ from app.api.deps import get_current_user
 from app.core.limiter import limiter
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.auth import ForgotPasswordRequest, LoginRequest, RefreshRequest, RegisterRequest, ResetPasswordRequest, TokenResponse
+from app.schemas.auth import ForgotPasswordRequest, LoginRequest, RefreshRequest, RegisterRequest, ResetPasswordRequest, SocialLoginRequest, TokenResponse
 from app.schemas.common import StandardResponse
 from app.schemas.user import ChangePasswordRequest, UpdateProfileRequest, UserProfile
 from app.services import auth_service
@@ -54,6 +54,24 @@ async def login(
     db: AsyncSession = Depends(get_db),
 ) -> TokenResponse:
     return await auth_service.login(db, req)
+
+
+# ---------------------------------------------------------------------------
+# Google Sign-In — verify ID token, create/link account, issue our own JWT
+# ---------------------------------------------------------------------------
+@router.post(
+    "/google",
+    response_model=TokenResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Authenticate with a Google ID token",
+)
+@limiter.limit("10/minute")
+async def google_login(
+    request: Request,
+    req: SocialLoginRequest,
+    db: AsyncSession = Depends(get_db),
+) -> TokenResponse:
+    return await auth_service.google_login(db, req)
 
 
 # ---------------------------------------------------------------------------
